@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dookie Deluxe — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Uma aplicação multiplataforma para acompanhar a saúde digestiva, feita em Expo e React Native sobre Supabase — registo diário, uma pontuação de regularidade, verificação de sintomas com classificação de sinais de alerta e relatórios prontos para o médico.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/dookie-deluxe.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/dookie-deluxe.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/dookie-deluxe.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/dookie-deluxe.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/dookie-deluxe.html" hreflang="en" lang="en">EN</a><a href="dookie-deluxe.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Mobile e dados de saúde</div>
+      <h1 class="reveal">Dookie Deluxe</h1>
+      <p class="tagline reveal">
+        Uma aplicação de saúde digestiva que transforma um hábito diário e tabu em dados que as pessoas
+        realmente consultam. Divertida o suficiente para abrir todas as manhãs, cuidadosa o suficiente
+        para entregar uma impressão ao médico.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Papel</dt><dd>Produto e full-stack</dd></div>
+        <div><dt>Feito com</dt><dd>Expo · React Native</dd></div>
+        <div><dt>Backend</dt><dd>Supabase</dd></div>
+        <div><dt>Estado</dt><dd>MVP multiplataforma</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Site:</span>
+        <a href="https://dookiedeluxe.com/" target="_blank" rel="noopener">dookiedeluxe.com</a>
+        <span>— um produto da Godji Tech. A aplicação funciona em iOS e Android.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        As doenças digestivas são muito comuns e mal acompanhadas. Pessoas que vivem com síndrome do
+        intestino irritável, doença de Crohn, colite, doença celíaca ou obstipação crónica são muitas
+        vezes convidadas pelo médico a descrever meses de sintomas de memória — e acabam por tomar notas
+        no celular, numa folha de cálculo ou em lado nenhum.
+      </p>
+      <p>
+        Os dados que realmente ajudariam são diários, aborrecidos e um pouco embaraçosos de registar. Por
+        isso o problema de design não é guardar nem analisar. É <strong>conseguir que alguém registe com
+        honestidade, todos os dias, durante meses</strong> — e depois transformar isso em algo que um
+        médico de família consiga ler em trinta segundos.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Registo a duas velocidades</h4>
+          <p>Um registo rápido com um toque para o hábito, e uma entrada completa — escala de Bristol, cor, dificuldade, humor, notas — para quem quer o detalhe. O caminho rápido nunca fica bloqueado.</p>
+        </div>
+        <div class="feature">
+          <h4>Gut Regularity Score</h4>
+          <p>Uma pontuação de 0 a 100 a partir da regularidade, consistência, hidratação e sintomas recentes, apresentada com o detalhe de cada factor: pontos obtidos, pontos possíveis e uma dica concreta.</p>
+        </div>
+        <div class="feature">
+          <h4>Verificador de sintomas</h4>
+          <p>Um conjunto de perguntas classificado em informativo, consultar um médico e urgente, com lógica de sinais de alerta para sangue, fezes pretas, perda de peso sem explicação, mudança persistente do hábito intestinal e sintomas durante a noite.</p>
+        </div>
+        <div class="feature">
+          <h4>Calendário, cronologia, análise</h4>
+          <p>Um calendário em mapa de calor, uma cronologia por ordem e uma análise de tendências que relaciona alimentação, medicação e sintomas com o que realmente aconteceu.</p>
+        </div>
+        <div class="feature">
+          <h4>Relatório pronto para o médico</h4>
+          <p>Gerado no próprio aparelho e exportável, para que a consulta comece a partir de um registo e não de "umas semanas, acho eu, talvez mais".</p>
+        </div>
+        <div class="feature">
+          <h4>Camada social</h4>
+          <p>Classificações de sequências, um resumo do ano para partilhar e um calendário partilhado com o parceiro ou o médico — o ciclo que faz um hábito diário pegar e espalha a aplicação sem anúncios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Acertar na linguagem</h2>
+      <p>
+        Esta é a parte do projecto que eu defenderia com mais força, e nada dela se vê numa captura de
+        ecrã. Um produto que está perto de informação de saúde pode prejudicar as pessoas em dois
+        sentidos — assustando quem está bem, ou tranquilizando quem devia ir ao médico.
+      </p>
+      <div class="callout">
+        <span class="k">A mudança de nome</span>
+        <p>
+          A pontuação nasceu como <em>Gut Health Score</em> e passou a ser o <strong>Gut Regularity
+          Score</strong>. Mede a regularidade, não a saúde. A afirmação mais estreita é a mais honesta — e
+          por acaso é também a que passa na revisão das lojas de aplicações.
+        </p>
+      </div>
+      <p>
+        As regras de linguagem são aplicadas como requisitos do produto, não como preferências de estilo:
+      </p>
+      <ul>
+        <li>Os efeitos da medicação dizem <strong>"pode causar"</strong>, nunca "causa frequentemente".</li>
+        <li>As mensagens de risco dizem <em>"notámos uma mudança nos seus registos recentes que pode valer a pena falar com um profissional de saúde"</em> — nunca "você tem".</li>
+        <li>O verificador só indica os sinais que o utilizador realmente assinalou, e não inventa nada.</li>
+        <li>Cada artigo educativo traz um aviso explícito de que é apenas informativo.</li>
+      </ul>
+      <p>
+        O Dookie Deluxe é um <strong>produto de bem-estar pessoal, não um dispositivo médico</strong>. Não
+        faz diagnósticos. Decidir isso cedo, e escrever essa restrição nas regras do texto em vez de num
+        aviso que ninguém lê, é o que o mantém defensável tanto perante os utilizadores como perante os
+        revisores.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Site</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-site.jpg" alt="Topo do site do Dookie Deluxe: 'Your gut, finally worth tracking' com os botões da App Store e do Google Play ao lado da aplicação num celular" loading="lazy" width="1181" height="800"></div>
+          <figcaption>O site de apresentação — ao vivo em iOS e Android.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-pricing.jpg" alt="Página de preços com um plano gratuito e um plano premium de $1.99 por mês com 14 dias de experiência" loading="lazy" width="905" height="822"></div>
+          <figcaption>Grátis para começar, com o premium cobrado através da App Store e do Google Play.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">A aplicação</p>
+      <div class="shots phone browser">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-today.jpg" alt="Ecrã 'Today' com a contagem do dia, um botão 'Log a Dookie' e o Gut Regularity Score" loading="lazy" width="591" height="1165"></div>
+          <figcaption>Hoje — um toque para registar, e a pontuação de regularidade logo abaixo.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-log.jpg" alt="Ecrã de registo com os tipos de fezes da escala de Bristol, a cor e quando aconteceu" loading="lazy" width="591" height="1165"></div>
+          <figcaption>Registo por tipo de Bristol, com as fontes citadas.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-calendar.jpg" alt="Calendário em mapa de calor com os registos de um mês e separadores para mudar para os calendários partilhados dos amigos e para os 'Dookie Maps'" loading="lazy" width="591" height="1165"></div>
+          <figcaption>Um mapa de calor mensal — e os amigos podem partilhar o deles.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-recap.jpg" alt="Resumo semanal com registos, dias acompanhados, água, um gráfico diário e as últimas quatro semanas" loading="lazy" width="591" height="1165"></div>
+          <figcaption>Um resumo semanal que pode partilhar — sem nada que o identifique.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/dd-health.jpg" alt="Ecrã de saúde com perguntas sobre sintomas baseadas em critérios publicados e fontes citadas" loading="lazy" width="591" height="1165"></div>
+          <figcaption>Informação sobre sintomas, classificada e com fontes — orientação, não um diagnóstico.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Expo / React Native</b>   um só código → iOS + Android
+    ├── expo-router          rotas baseadas em ficheiros, grupos de separadores + auth
+    ├── NativeWind           sintaxe Tailwind em React Native
+    ├── TanStack Query       cache do servidor, leituras que toleram estar offline
+    └── Reanimated           gestos e transições
+
+  <b>Capacidades do aparelho</b>
+    ├── expo-notifications      lembretes diários de registo
+    ├── expo-local-authentication   bloqueio biométrico dos dados de saúde
+    ├── expo-image-picker       fotos anexadas
+    ├── expo-print / sharing    exportação em PDF pronta para o médico
+    └── expo-secure-store       tokens no keychain, não no storage
+
+  <b>Supabase</b>   Postgres · auth · segurança ao nível da linha (RLS) · storage
+    └── início de sessão social, incl. Apple, via expo-auth-session
+
+  <b>EAS</b>   perfis de build → development · preview · production
+    └── expo-updates  entrega OTA de JS num canal por perfil</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Os dados de saúde têm bloqueio biométrico e ficam protegidos por segurança ao nível da linha
+          (RLS), e os tokens vão para o secure enclave em vez do async storage. Um registo de idas à casa
+          de banho é o tipo de coisa que as pessoas só registam com honestidade se tiverem a certeza de
+          que mais ninguém o vai ler.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Entregar a testadores noutros países</h3>
+      <p>
+        A distribuição inicial passava por um túnel local, que falhava precisamente sempre que os
+        testadores à distância o tentavam usar. Passar para o EAS com uma conta de organização resolveu
+        o problema: três perfis de build nos seus próprios canais, builds independentes que procuram
+        actualizações ao abrir, e uma alteração só de JS que chega a todos os testadores sem reinstalar.
+      </p>
+
+      <h3>Saber quando o OTA não chega</h3>
+      <p>
+        As actualizações over-the-air cobrem ecrãs, lógica, estilos e conteúdo novo. Bibliotecas nativas,
+        alterações ao ícone e ao ecrã de abertura, actualizações do SDK e configuração nativa continuam a
+        precisar de um novo build. Errar nessa fronteira significa publicar uma actualização que, em
+        silêncio, não faz nada — por isso a regra está escrita, e não confiada à memória.
+      </p>
+
+      <h3>O plano gratuito como motor de crescimento</h3>
+      <p>
+        O modelo de monetização cobra pela profundidade, pelos relatórios de saúde e pela conveniência —
+        nunca pelo ciclo básico de registo nem pela partilha. Uma aplicação que limita quantas vezes se
+        pode registar destrói o hábito de que depende, e uma funcionalidade viral atrás de um pagamento
+        não é viral.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span>
+        <span class="tag">expo-router</span><span class="tag">NativeWind</span><span class="tag">TanStack Query</span>
+        <span class="tag">Reanimated</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span>
+        <span class="tag">EAS Build</span><span class="tag">EAS Update</span>
+        <span class="tag">iOS</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="stayledger.html">
+        A seguir: StayLedger
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

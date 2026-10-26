@@ -6,12 +6,15 @@
  *  - Projects and page text load from Godji Command, so they can be edited
  *    there without touching code. The HTML stays as the fallback.
  * Include with: <script src="assets/pf.js" data-root="" defer></script>
- * (case study pages use data-root="../").
+ * (case study pages use data-root="../", the Portuguese copies in /pt/ one more "../").
+ * On Portuguese pages (<html lang="pt-…">) the built-in Portuguese text stays: the
+ * text from Godji Command is English, so only the CV link and email are applied.
  */
 (function () {
   var me = document.currentScript || document.querySelector('script[src*="pf.js"]');
   var API = (me && me.dataset.api) || 'https://godjitech.com';
   var ROOT = (me && me.dataset.root) || '';
+  var PT = /^pt/i.test(document.documentElement.lang || '');
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -55,12 +58,13 @@
 
   // ---- CV: counted download, with an optional "who's this?" form ----
   var cvLink = API + '/api/portfolio/cv';
-  function cvHref() { return cvLink + '?v=' + encodeURIComponent(vid) + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&from=' + encodeURIComponent(page || 'home'); }
+  function cvHref(lang) { return cvLink + '?v=' + encodeURIComponent(vid) + (ref ? '&r=' + encodeURIComponent(ref) : '') + '&from=' + encodeURIComponent(page || 'home') + (lang ? '&lang=' + lang : ''); }
   function wireCv() {
-    document.querySelectorAll('a[href*="Matthew_Gift_Luis_CV.pdf"], a[data-pf-cv]').forEach(function (a) {
+    document.querySelectorAll('a[href*="Matthew_Gift_Luis_CV.pdf"], a[href*="Matthew_Gift_Luis_CV_PT.pdf"], a[data-pf-cv]').forEach(function (a) {
+      if (!a.dataset.pfLang) a.dataset.pfLang = a.href.indexOf('_CV_PT.pdf') > -1 ? 'pt' : 'en';
       a.dataset.pfCv = '1';
       a.removeAttribute('download');
-      a.href = cvHref();
+      a.href = cvHref(a.dataset.pfLang === 'pt' ? 'pt' : '');
       if (a.dataset.pfWired) return;
       a.dataset.pfWired = '1';
       a.addEventListener('click', function (e) {
@@ -78,19 +82,22 @@
     '.pf-box input:focus{outline:none;border-color:var(--accent,#e8eaed)}.pf-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.pf-row button{flex:1;min-height:44px;border-radius:99px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}' +
     '.pf-go{background:var(--accent,#e8eaed);color:#0b0b0c;border:0}.pf-skip{background:transparent;color:var(--text,#e6e9ef);border:1px solid var(--line-2,#2a3242)}.pf-x{position:absolute;opacity:0;pointer-events:none;height:0}' +
     '.pf-note{font-size:11.5px!important;margin:14px 0 0!important;color:var(--dim,#7f8896)!important}';
+  var T = PT
+    ? { title: 'Descarregar o meu CV', ask: 'Importa-se de dizer quem é? É opcional: pode passar directamente ao download.', name: 'O seu nome', company: 'Empresa', email: 'E-mail', skip: 'Saltar', go: 'Descarregar CV', note: 'Só eu vejo isto. Não o vou adicionar a nenhuma lista de e-mails.' }
+    : { title: 'Downloading my CV', ask: 'Mind telling me who you are? It\'s optional: you can skip straight to the download.', name: 'Your name', company: 'Company', email: 'Email', skip: 'Skip', go: 'Download CV', note: 'Only I see this. I won\'t add you to any mailing list.' };
   function openCvForm(href) {
     if (!document.getElementById('pf-css')) { var st = document.createElement('style'); st.id = 'pf-css'; st.textContent = css; document.head.appendChild(st); }
     var last = document.activeElement;
     var d = document.createElement('div');
     d.className = 'pf-dlg';
     d.innerHTML = '<form class="pf-box" role="dialog" aria-modal="true" aria-labelledby="pf-t">' +
-      '<h3 id="pf-t">Downloading my CV</h3><p>Mind telling me who you are? It\'s optional: you can skip straight to the download.</p>' +
-      '<label for="pf-n">Your name</label><input id="pf-n" name="name" autocomplete="name">' +
-      '<label for="pf-c">Company</label><input id="pf-c" name="company" autocomplete="organization">' +
-      '<label for="pf-e">Email</label><input id="pf-e" name="email" type="email" autocomplete="email">' +
+      '<h3 id="pf-t">' + T.title + '</h3><p>' + T.ask + '</p>' +
+      '<label for="pf-n">' + T.name + '</label><input id="pf-n" name="name" autocomplete="name">' +
+      '<label for="pf-c">' + T.company + '</label><input id="pf-c" name="company" autocomplete="organization">' +
+      '<label for="pf-e">' + T.email + '</label><input id="pf-e" name="email" type="email" autocomplete="email">' +
       '<input class="pf-x" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<div class="pf-row"><button type="button" class="pf-skip">Skip</button><button type="submit" class="pf-go">Download CV</button></div>' +
-      '<p class="pf-note">Only I see this. I won\'t add you to any mailing list.</p></form>';
+      '<div class="pf-row"><button type="button" class="pf-skip">' + T.skip + '</button><button type="submit" class="pf-go">' + T.go + '</button></div>' +
+      '<p class="pf-note">' + T.note + '</p></form>';
     document.body.appendChild(d);
     requestAnimationFrame(function () { d.classList.add('on'); d.querySelector('#pf-n').focus(); });
     function close() { d.remove(); document.removeEventListener('keydown', onKey); if (last && last.focus) last.focus(); }
@@ -135,15 +142,23 @@
   function apply(data) {
     var s = data.settings || {};
     if (s.cv_link) { cvLink = s.cv_link; wireCv(); }
+    if (s.email) {
+      document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; });
+      document.querySelectorAll('[data-pf="email"]').forEach(function (e) { e.textContent = s.email; });
+    }
+    // The page text from Godji Command is English: Portuguese pages keep their own.
+    if (!PT) applyText(data);
+    if (window.pfProject) window.pfProject(data);
+    document.dispatchEvent(new CustomEvent('pf:content', { detail: data }));
+  }
+
+  function applyText(data) {
+    var s = data.settings || {};
     var el;
     if (s.status && (el = document.querySelector('[data-pf="status"]'))) el.innerHTML = '<span class="pulse"></span> ' + esc(s.status);
     if (s.hero_lede && (el = document.querySelector('[data-pf="hero_lede"]'))) el.innerHTML = md(s.hero_lede);
     if (s.about && (el = document.querySelector('[data-pf="about"]'))) el.innerHTML = paras(s.about);
     if (s.contact_text && (el = document.querySelector('[data-pf="contact_text"]'))) el.innerHTML = md(s.contact_text);
-    if (s.email) {
-      document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; });
-      document.querySelectorAll('[data-pf="email"]').forEach(function (e) { e.textContent = s.email; });
-    }
     if (Array.isArray(s.experience) && s.experience.length && (el = document.querySelector('[data-pf="experience"]'))) {
       el.innerHTML = s.experience.map(function (x) {
         return '<div class="xp-item reveal in"><div class="xp-when mono">' + esc(x.when) + '</div><div><h3>' + esc(x.role) + (x.org ? ' <span>· ' + esc(x.org) + '</span>' : '') + '</h3><p>' + md(x.body) + '</p></div></div>';
@@ -154,8 +169,6 @@
       grid.innerHTML = data.projects.map(card).join('');
       if (window.pfWork) window.pfWork();
     }
-    if (window.pfProject) window.pfProject(data);
-    document.dispatchEvent(new CustomEvent('pf:content', { detail: data }));
   }
 
   fetch(API + '/api/portfolio', { credentials: 'omit' })

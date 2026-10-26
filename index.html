@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matthew Gift Luis — Full-Stack Software Engineer &amp; Co-Founder</title>
 <meta name="description" content="Full-stack software engineer building web platforms, e-commerce systems, mobile apps and business automation. Co-founder of Godji Tech (PTY) Ltd.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
@@ -288,6 +292,7 @@
   .xp-item h3 span{color:var(--muted);font-weight:500}
   .xp-item p{font-size:14.5px;color:var(--muted)}
   .xp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .lang{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:99px;padding:2px;font-size:12px;font-weight:600;letter-spacing:.04em}.lang a{padding:5px 9px;border-radius:99px;color:var(--muted);transition:color .18s,background .18s}.lang a:hover{color:var(--text)}.lang a[aria-current]{background:var(--surface-2);color:var(--text)}.nav-right{display:flex;align-items:center;gap:10px}.back,.nav-cta,.lang a{white-space:nowrap}@media(max-width:480px){.nav-right .nav-cta{display:none}}
 </style>
 </head>
 <body>
@@ -310,7 +315,10 @@
       <a href="#stack">Stack</a>
       <a href="#services">Services</a>
     </div>
-    <a href="#contact" class="nav-cta">Get in touch</a>
+    <div class="nav-right">
+      <div class="lang" aria-label="Language / Idioma"><a href="index.html" aria-current="true" hreflang="en">EN</a><a href="pt/index.html" hreflang="pt-MZ" lang="pt-MZ">PT</a></div>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
   </nav>
 </header>
 
@@ -789,6 +797,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
           Download CV (PDF)
         </a>
+        <a href="assets/Matthew_Gift_Luis_CV_PT.pdf" class="btn btn-ghost" lang="pt-MZ" hreflang="pt-MZ" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          CV em português (PDF)
+        </a>
       </div>
     </div>
   </section>
@@ -1021,6 +1033,6 @@
   });
 
 </script>
-<script src="assets/pf.js?v=1" data-root="" defer></script>
+<script src="assets/pf.js?v=2" data-root="" defer></script>
 </body>
 </html>

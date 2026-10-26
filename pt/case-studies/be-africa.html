@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BE Africa — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Site de uma agência criativa e de marketing pan-africana: Next.js 16, um fundo de fluido em WebGL e pagamentos Paystack verificados no servidor antes de se contar um único cedi.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/be-africa.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/be-africa.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/be-africa.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/be-africa.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="webDevMatt, página inicial"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/be-africa.html" hreflang="en" lang="en">EN</a><a href="be-africa.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Site de agência e pagamentos</div>
+      <h1 class="reveal">BE Africa</h1>
+      <p class="tagline reveal">
+        Uma agência criativa e de marketing pan-africana com clientes como Nivea, Unilever, Hennessy
+        e Darling. O site tinha de estar à altura desse nível de trabalho — e receber pagamentos por ele, com segurança.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Full-stack e implementação</dd></div>
+        <div><dt>Framework</dt><dd>Next.js 16 · React 19</dd></div>
+        <div><dt>Pagamentos</dt><dd>Paystack · GHS</dd></div>
+        <div><dt>Alojamento</dt><dd>Netlify</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Site ao vivo:</span>
+        <a href="https://beafricagh.com/" target="_blank" rel="noopener">beafricagh.com</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O pedido</h2>
+      <p>
+        A BE Africa vende experiências de marca — activações, produção, eventos e campanhas no Gana e
+        no resto do continente. Uma agência que propõe trabalho imersivo não pode ter um site sem vida; o site
+        é em si uma peça de portfólio, e os potenciais clientes julgam a agência por ele antes de lerem uma palavra.
+      </p>
+      <p>
+        O segundo requisito era menos vistoso e mais importante. A agência precisava de
+        <strong>receber sinais de projectos, saldos de facturas, avenças e pagamentos de activações</strong>
+        directamente, sem andar atrás de transferências bancárias. Isso transforma um site de marketing em algo que
+        lida com dinheiro, e muda o que significa "concluído".
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Fundo de fluido em WebGL</h4>
+          <p>Uma simulação de fluido em tempo real em three.js que reage ao movimento do cursor — viscosidade, resolução de pressão de Poisson e advecção BFECC — em vez de um vídeo em loop a fingir que é interactivo.</p>
+        </div>
+        <div class="feature">
+          <h4>Narrativa numa só página</h4>
+          <p>Sobre, oito serviços, projectos seleccionados, mural de clientes, pagamentos e contacto num único scroll com âncoras, para que a apresentação se leia num só movimento contínuo.</p>
+        </div>
+        <div class="feature">
+          <h4>Galeria de projectos</h4>
+          <p>Activações para Nivea, Bel Aqua, Darling, Tampico e Bullet numa lightbox com fotografias e vídeo por campanha, com a camada de media guardada em dados em vez de fixa nos componentes.</p>
+        </div>
+        <div class="feature">
+          <h4>Sinais de confiança no formulário</h4>
+          <p>A plataforma de pagamento e a moeda indicadas com clareza ao lado dos campos de pagamento. Quem está prestes a enviar cinco dígitos em cedis a uma agência deve conseguir ver para onde está a pagar sem ter de adivinhar.</p>
+        </div>
+        <div class="feature">
+          <h4>Pagamentos Paystack</h4>
+          <p>Checkout integrado em cedis com nome do pagador, e-mail, valor e nota de pagamento — depois verificado no servidor antes de qualquer coisa ser considerada paga.</p>
+        </div>
+        <div class="feature">
+          <h4>Contacto via server actions</h4>
+          <p>Pedidos enviados através de server actions do React e entregues por e-mail transaccional, sem nenhum endpoint exposto ao cliente que possa ser abusado.</p>
+        </div>
+        <div class="feature">
+          <h4>Movimento e detalhe</h4>
+          <p>Transições com Framer Motion, títulos rotativos e um cursor personalizado — afinados para ficarem do lado certo da linha entre o trabalhado e o cansativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O fluxo de pagamento, bem feito</h2>
+      <p>
+        Esta é a parte que merece atenção, porque é onde a maioria das implementações falha sem dar nas vistas.
+        O popup do Paystack dispara um callback <code class="mono">onSuccess</code> no navegador. É
+        muito tentador tratar esse callback como prova de pagamento e mostrar um ecrã de sucesso.
+      </p>
+      <div class="callout">
+        <span class="k">A regra</span>
+        <p>
+          Um callback no lado do cliente é uma alegação, não uma prova. Qualquer pessoa o pode chamar a partir da consola. Nada
+          está pago até o servidor ter perguntado directamente ao Paystack e recebido a confirmação.
+        </p>
+      </div>
+      <div class="arch">
+<pre>  <b>Navegador</b>
+    ├─ gerar referência  BEA-{timestamp}-{random}
+    ├─ converter valor → subunidade (pesewas ×100)
+    └─ abrir popup do Paystack
+              │  onSuccess(transaction)
+              ▼
+  <b>POST /api/paystack/verify</b>   { reference, expectedAmount, currency }
+              │
+              │  GET api.paystack.co/transaction/verify/{ref}
+              │  Authorization: Bearer PAYSTACK_SECRET_KEY   <b>← só no servidor</b>
+              ▼
+  <b>As três coincidem, ou não está pago</b>
+    ├─ status   === "success"
+    ├─ amount   === valor esperado em subunidades
+    └─ currency === moeda esperada
+              │
+              ▼
+  verified · pending · cancelled · error   → estados distintos na interface</pre>
+      </div>
+
+      <h3>Porque é que cada verificação é necessária</h3>
+      <ul>
+        <li><strong>Estado</strong> apanha transacções abandonadas ou falhadas que ainda assim disparam callbacks.</li>
+        <li><strong>Valor</strong> é comparado em subunidades com o que o servidor esperava, por isso um valor adulterado no cliente falha a verificação em vez de ser aceite.</li>
+        <li><strong>Moeda</strong> impede que uma transacção liquidada na moeda errada passe por um pagamento válido em cedis.</li>
+      </ul>
+
+      <h3>Falhar com honestidade</h3>
+      <p>
+        Se a chave secreta não estiver configurada, o endpoint devolve <strong>202 pending</strong> — nem
+        sucesso, nem falha definitiva. O pagamento pode muito bem ter sido feito; o servidor simplesmente ainda não o
+        consegue provar. A interface diz exactamente isso e mostra a referência para que possa ser conciliada
+        à mão. Declarar sucesso em silêncio num pagamento que não se pode verificar é como um cliente acaba por entregar
+        trabalho que ninguém pagou.
+      </p>
+      <p>
+        O formato da referência também é intencional: <code class="mono">BEA-{timestamp}-{random}</code> é
+        ordenável, resistente a colisões e reconhecível de imediato num painel do Paystack cheio de
+        transacções de outros comerciantes.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Manter os segredos fora de um build estático</h3>
+      <p>
+        O Paystack usa duas chaves: uma chave pública que pertence ao navegador e uma chave secreta que nunca
+        o pode alcançar. O scanner de segredos do pipeline de build assinala tudo o que pareça uma chave no resultado, por isso a
+        chave pública é declarada explicitamente como segura, enquanto a secreta fica como variável de ambiente
+        só do servidor, lida exclusivamente dentro da rota de verificação.
+      </p>
+
+      <h3>Uma simulação de fluido que não derrete celulares</h3>
+      <p>
+        Resolver um fluido em WebGL a cada frame é o tipo de funcionalidade que fica espectacular num computador e
+        acaba com a bateria de um Android de gama média. Resolução, iterações do solver e comportamento de ressalto estão
+        todos parametrizados para que o efeito possa ser reduzido em vez de desligado por completo.
+      </p>
+
+      <h3>Inverter a paleta sem perder o fio</h3>
+      <p>
+        O hero é quase preto com tipografia de destaque dourada; a secção Sobre muda para branco e mantém-se assim
+        durante a apresentação da própria agência, e depois volta ao preto para os serviços e os trabalhos. Mudar
+        a cor de fundo a meio do scroll costuma parecer dois sites cosidos um ao outro — manter tudo coeso
+        exigiu que a tipografia e o detalhe dourado fizessem um trabalho consistente nos dois.
+      </p>
+
+      <h3>Contenção num pedido maximalista</h3>
+      <p>
+        Cursor personalizado, títulos rotativos, fundo de fluido, movimento no scroll — cada um defensável sozinho, e
+        juntos capazes de tornar um site inutilizável. A disciplina esteve em decidir o que não animar.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">shadcn/ui</span><span class="tag">Radix UI</span>
+        <span class="tag">Framer Motion</span><span class="tag">three.js</span>
+        <span class="tag">Paystack</span><span class="tag">Resend</span><span class="tag">Netlify</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Capturas de ecrã</h2>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-hero.jpg" alt="Hero da BE Africa com o título Creative Excellence sobre o fundo de fluido" loading="lazy" width="1600" height="869"></div>
+          <figcaption>Hero — tipografia serifada de destaque sobre o campo de fluido WebGL ao vivo</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-about.jpg" alt="Secção Sobre com o posicionamento e os números da agência" loading="lazy" width="1600" height="876"></div>
+          <figcaption>Sobre — a paleta inverte-se para branco na apresentação da agência</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-services.jpg" alt="Oito cartões de serviços numerados" loading="lazy" width="1600" height="876"></div>
+          <figcaption>Serviços — oito disciplinas, numeradas numa única grelha</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-projects.jpg" alt="Cartões de projectos das activações Bel Aqua e Braidathon" loading="lazy" width="1600" height="879"></div>
+          <figcaption>Projectos — cartões com fotografia e vídeo de activações reais</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-gallery.jpg" alt="Lightbox da galeria de projectos com fotografias de activações" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Galeria — lightbox com fotografias e vídeo por campanha</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/bea-payment.jpg" alt="Painel de pagamento Paystack em cedis ganeses" loading="lazy" width="1600" height="689"></div>
+          <figcaption>Pagamentos — nome, e-mail, valor e nota, seguidos da verificação no servidor</figcaption>
+        </figure>
+      </div>
+      <p class="redaction-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        O nome e o e-mail do pagador na captura do pagamento estão desfocados. Nenhuma transacção foi concluída.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="neeps-inventory.html">
+        Seguinte: Neeps Inventory
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Um controlador de finanças pessoais que transforma os alertas de transacção que o seu banco já lhe envia por e-mail em orçamentos, vistas por ciclo salarial, saldos e um valor seguro para gastar. Aplicação web estática em Supabase com Gmail só de leitura.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/tally.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/tally.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/tally.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/tally.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/tally.html" hreflang="en" lang="en">EN</a><a href="tally.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Finanças pessoais · Aplicação web</div>
+      <h1 class="reveal">Tally</h1>
+      <p class="tagline reveal">
+        Saiba exactamente para onde vai o seu dinheiro. O Tally lê os alertas de transacção que o seu banco
+        já lhe envia por e-mail e transforma-os num retrato actualizado: o que entrou, o que saiu, para onde foi
+        e quanto pode gastar hoje com segurança. Sem dados de acesso ao banco, sem folhas de cálculo, sem digitar nada.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Papel</dt><dd>Produto, design e full-stack</dd></div>
+        <div><dt>Aplicação</dt><dd>Aplicação web num só ficheiro · PWA</dd></div>
+        <div><dt>Dados</dt><dd>Gmail API (só de leitura)</dd></div>
+        <div><dt>Backend</dt><dd>Supabase · Postgres · Edge Functions</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Ao vivo:</span>
+        <a href="https://tally.godjitech.com/" target="_blank" rel="noopener">tally.godjitech.com</a>
+        <span>· um produto da Godji Tech. Os ecrãs abaixo usam dados de exemplo.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        Na África do Sul, os bancos enviam um alerta por e-mail para quase todas as transacções: uma compra com cartão,
+        um débito directo, um pagamento, dinheiro recebido. É um registo completo dos seus gastos, e fica por ler
+        na caixa de entrada. As aplicações de orçamento pedem a palavra-passe do banco ou uma integração que extrai dados
+        do ecrã; a alternativa é uma folha de cálculo que deixa de actualizar na segunda semana.
+      </p>
+      <p>
+        O objectivo era <strong>um retrato das finanças que se mantém actualizado sozinho a partir de dados que já tem</strong>,
+        construído à volta da forma como as pessoas realmente recebem: de dia de pagamento a dia de pagamento, não do dia 1 ao dia 31.
+        Tinha de responder à única pergunta pela qual se abre uma aplicação de finanças (<em>posso pagar isto?</em>) e tinha
+        de funcionar sozinho, para qualquer pessoa, sem pedir dados de acesso ao banco.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Entram alertas, saem transacções</h4>
+          <p>Inicie sessão com o Google, escolha o remetente dos alertas do seu banco e o Tally importa meses de histórico de uma só vez. Um analisador extrai de cada alerta o valor, o comerciante, o cartão, a conta e o saldo disponível, e continua a verificar de poucos em poucos minutos enquanto a aplicação está aberta.</p>
+        </div>
+        <div class="feature">
+          <h4>Seguro para gastar hoje</h4>
+          <p>Um único número no ecrã inicial: o saldo real do seu último alerta, menos os pagamentos fixos e as poupanças que ainda faltam neste ciclo salarial, dividido pelos dias até ao dia de pagamento. "How we worked this out" mostra cada linha da conta.</p>
+        </div>
+        <div class="feature">
+          <h4>Ciclos salariais, não meses</h4>
+          <p>O Tally encontra o seu salário e conta de dia de pagamento a dia de pagamento em todo o lado: totais, gráficos, orçamentos e histórico. Um plano do dia de pagamento vai-se marcando sozinho à medida que saem a renda, as poupanças e outros pagamentos fixos.</p>
+        </div>
+        <div class="feature">
+          <h4>Categorias que aprendem</h4>
+          <p>Ensine-lhe um comerciante uma vez e todas as transacções, passadas e futuras, seguem a regra. Uma fila de revisão guarda tudo o que é novo, com "just this one", "always" ou "ask me each time", além de pagamentos divididos, dinheiro de passagem e categorias de poupança que não contam como gastos.</p>
+        </div>
+        <div class="feature">
+          <h4>Dinheiro que o Tally não viu</h4>
+          <p>Cada alerta traz um saldo. O Tally reconcilia saldos consecutivos com tudo o que aconteceu entre eles e mostra o que mexeu sem e-mail: taxas bancárias, débitos directos ou dinheiro movido entre as suas próprias contas, que associa e propõe registar como transferência.</p>
+        </div>
+        <div class="feature">
+          <h4>Enquanto não está a olhar</h4>
+          <p>Importação opcional no servidor a cada 15 minutos, um resumo por e-mail ao domingo à noite e um aviso de pagamentos grandes, enviados a partir do domínio do próprio produto. Modo offline, anular em todas as alterações em massa, pesquisa global e exportação para Excel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Entrar</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-signin.jpg" alt="Início de sessão do Tally: 'Know exactly where your money goes' com 'Continue with Google', três promessas de privacidade e uma pré-visualização ao vivo da aplicação" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Início de sessão no domínio do próprio Tally. As promessas logo à entrada são as que as pessoas precisam de ver antes de partilharem uma caixa de correio.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-home.jpg" alt="Visão geral: seguro para gastar R414 por dia, plano do dia de pagamento todo cumprido e para onde foi o dinheiro por categoria, com orçamentos" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Início: quanto é seguro gastar hoje, o plano do dia de pagamento e para onde foi o dinheiro neste ciclo salarial.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No dia-a-dia</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-home-detailed.jpg" alt="Visão geral detalhada com blocos de entradas, saídas e saldo restante na conta, saldos das contas lidos dos alertas e ritmo de gasto do salário" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>A vista detalhada: saldos lidos directamente dos alertas e a rapidez com que o salário se está a ir.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-activity.jpg" alt="Lista de actividade agrupada por dia com categorias, números de cartão e um selo de revisão pendente" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Actividade, agrupada por dia. A pesquisa entende "aug", "over 500" ou "card 1234".</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-cards.jpg" alt="Página de cartões com um bloco por cartão, gráfico de gastos por ciclo salarial e lista mês a mês" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Cada cartão tem o seu próprio bloco, gráfico e histórico.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-budgets.jpg" alt="Orçamentos com os gastos face a cada limite e uma tabela ciclo salarial a ciclo salarial" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Orçamentos por categoria e seis ciclos salariais lado a lado.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-savings.jpg" alt="Saldo das poupanças ao longo do tempo com transferências mês a mês e estado da transferência automática" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>Poupanças: o saldo ao longo do tempo e se a transferência automática foi mesmo feita.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-search.jpg" alt="Pesquisa Command-K a mostrar uma resposta principal, a categoria correspondente e as transacções para 'groceries over 300'" loading="lazy" width="1600" height="1000"></div>
+          <figcaption>A pesquisa ⌘K responde primeiro à pergunta e depois mostra os resultados.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">A reconciliação</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-gaps.jpg" alt="'Money Tally didn't see': uma taxa bancária de R69 sem alerta e um aumento do saldo do cartão de crédito associado a um pagamento a partir da conta corrente" loading="lazy" width="1068" height="972"></div>
+          <figcaption>Uma taxa de R69 sem e-mail e um reembolso do cartão associado ao pagamento que o financiou.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No celular</p>
+      <div class="shots phone browser">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-m-home.jpg" alt="Ecrã inicial no celular com o valor seguro para gastar e o plano do dia de pagamento" loading="lazy" width="424" height="918"></div>
+          <figcaption>Início, com o selector de ciclo salarial.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-m-activity.jpg" alt="Lista de actividade no celular com filtros" loading="lazy" width="424" height="918"></div>
+          <figcaption>Actividade e filtros.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-m-cards.jpg" alt="Página de cartões no celular com blocos de cartão deslizáveis e um gráfico" loading="lazy" width="424" height="918"></div>
+          <figcaption>Deslize entre cartões.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/tally-m-review.jpg" alt="Fila de revisão no celular: escolha uma categoria uma vez para um comerciante novo" loading="lazy" width="424" height="918"></div>
+          <figcaption>A fila de revisão: um toque ensina um comerciante para sempre.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Aplicação web estática</b>   tally.godjitech.com no Netlify · sem passo de build
+    ├── index.html             interface, estado, motor de ciclos salariais, reconciliação, pesquisa
+    ├── parser.js              analisador de alertas, partilhado com o servidor, com testes unitários
+    ├── Google Identity        início de sessão no domínio do próprio Tally (ID token → Supabase)
+    ├── Gmail API              só de leitura, filtrado pelo único remetente que o utilizador escolhe
+    └── sw.js                  estrutura offline + dados em cache, PWA instalável
+
+  <b>Supabase</b>   Postgres · autenticação · segurança ao nível da linha
+    ├── profiles · txns        uma linha por utilizador / transacção, RLS em todas as tabelas
+    ├── gmail_tokens           refresh tokens, sem nenhuma política para o cliente
+    └── notify                 preferências de e-mail
+
+  <b>Edge Functions (Deno)</b>   agendadas pelo pg_cron, chave guardada no Vault
+    ├── gmail-connect          código de uso único → refresh token, guardado no servidor
+    ├── import-alerts          a cada 15 min: alertas novos de todos os utilizadores ligados
+    └── weekly-summary         e-mail de domingo + alertas de pagamentos grandes por SMTP</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Sem integração bancária, de propósito. As APIs de dados bancários obrigam a entregar os dados de acesso ao banco
+          ou a pagar a um agregador, e nenhuma das opções funciona para um produto pequeno na África do Sul. Os e-mails
+          de alerta do banco já são completos, têm data e hora e incluem o saldo disponível, por isso o Tally lê esses,
+          com o acesso ao Gmail mais restrito que existe, filtrado a um só remetente, e guarda apenas os campos extraídos,
+          nunca o corpo do e-mail.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Um número em que as pessoas podem confiar</h3>
+      <p>
+        "Seguro para gastar" só é útil se estiver certo, e somar transacções acaba por desviar: um alerta perdido,
+        uma cativação pendente no cartão ou uma transferência para as poupanças e o valor fica errado. Por isso, quando
+        um alerta traz um saldo, o Tally parte do número do próprio banco e só ajusta o que aconteceu desde então.
+        As contas ficam num botão "How we worked this out", para que ninguém tenha de acreditar às cegas.
+      </p>
+
+      <h3>Reconciliar saldos, não apenas transacções</h3>
+      <p>
+        A primeira versão comparava o saldo de cada alerta apenas com o alerta anterior e assinalava
+        centenas de falhas falsas, incluindo o salário. A nova versão percorre cada conta por ordem cronológica e
+        soma tudo o que está entre os alertas: linhas do histórico, transferências, compras anuladas (sai na compra, volta na
+        anulação), registos duplicados contados uma só vez e itens só com data que podem ficar de qualquer lado de um
+        alerta do mesmo dia. O que sobra é real, e o dinheiro movido entre as suas próprias contas é associado ao
+        pagamento que o financiou.
+      </p>
+
+      <h3>Gastar versus mover dinheiro</h3>
+      <p>
+        O dinheiro enviado para as poupanças, guardado para outra pessoa ou usado para pagar o seu próprio cartão de crédito
+        sai da conta, mas não é um gasto. O Tally mantém-nos separados: categorias de poupança e de passagem,
+        transferências entre contas próprias e pagamentos divididos, para que as "saídas" se dividam em gasto e poupado e os
+        gráficos batam certo com os totais.
+      </p>
+
+      <h3>A funcionar sem ninguém a ver</h3>
+      <p>
+        A aplicação funciona por completo no navegador, mas os alertas chegam quando está fechada. Uma tarefa cron no Postgres chama
+        edge functions com uma chave guardada no Vault; os refresh tokens ficam numa tabela sem políticas para o cliente,
+        por isso só o servidor os consegue ler. Se um utilizador retirar o acesso, a execução seguinte detecta-o e desliga a
+        funcionalidade para essa pessoa.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">JavaScript</span><span class="tag">HTML &amp; CSS</span><span class="tag">PWA</span>
+        <span class="tag">Service Worker</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Segurança ao nível da linha (RLS)</span><span class="tag">Edge Functions</span><span class="tag">Deno</span>
+        <span class="tag">pg_cron</span><span class="tag">Gmail API</span><span class="tag">Google Identity Services</span>
+        <span class="tag">SMTP</span><span class="tag">Netlify</span><span class="tag">Playwright</span><span class="tag">node:test</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="ada.html">
+        Seguinte: ADA
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

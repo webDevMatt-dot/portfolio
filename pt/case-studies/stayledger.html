@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayLedger — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Uma plataforma de entrega de imóveis, inventário e experiência do hóspede para alugueres de curta duração — um portal do hóspede com link e código de uso único, um painel do proprietário e uma aplicação Expo para proprietários, tudo num só backend Supabase.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/stayledger.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/stayledger.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/stayledger.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/stayledger.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/stayledger.html" hreflang="en" lang="en">EN</a><a href="stayledger.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Alugueres de curta duração · Web e móvel</div>
+      <h1 class="reveal">StayLedger</h1>
+      <p class="tagline reveal">
+        Um registo partilhado do seu imóvel, em cada estadia. Os hóspedes fazem o check-in, percorrem o inventário,
+        assinalam problemas com fotografias e fazem o check-out — tudo a partir de um link. Os proprietários recebem uma
+        cronologia com data e hora do que estava no imóvel, do que mudou e de quem o disse.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Papel</dt><dd>Produto, design e full-stack</dd></div>
+        <div><dt>Web</dt><dd>Next.js 16 · React 19</dd></div>
+        <div><dt>Aplicação</dt><dd>Expo · React Native</dd></div>
+        <div><dt>Backend</dt><dd>Supabase · Postgres</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Ao vivo:</span>
+        <a href="https://stayledger.godjitech.com/" target="_blank" rel="noopener">stayledger.godjitech.com</a>
+        <span>· um produto da Godji Tech.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        A maioria das disputas em alojamentos tipo Airbnb resume-se a uma pergunta a que ninguém consegue responder:
+        já estava assim quando o hóspede chegou? A entrega faz-se pelo WhatsApp, o inventário vive na cabeça do proprietário
+        e os danos são notados pela pessoa da limpeza dois dias depois do check-out — quando já é a palavra de um contra
+        a do outro.
+      </p>
+      <p>
+        O objectivo era <strong>um registo a que os dois lados acrescentam e que nenhum dos lados pode reescrever às escondidas</strong> —
+        e um percurso do hóspede leve o suficiente para as pessoas o usarem de facto: nenhuma aplicação para descarregar,
+        nenhuma conta para criar, apenas um link do anfitrião.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Portal do hóspede, sem conta</h4>
+          <p>Um link e um código de acesso, depois um código de uso único enviado para o e-mail ou telefone da reserva. Wi-Fi, instruções de chegada, o código da porta fixado e fácil de copiar, um guia local, contactos do anfitrião e de emergência.</p>
+        </div>
+        <div class="feature">
+          <h4>Check-in e check-out guiados</h4>
+          <p>Percurso do inventário item a item, com fotografias e notas sobre tudo o que for assinalado, regras da casa aceites com data e hora, e uma lista de verificação "antes de sair" com uma declaração assinada.</p>
+        </div>
+        <div class="feature">
+          <h4>Reconciliação do inventário</h4>
+          <p>Áreas e itens com quantidades esperadas, depois o esperado versus o contado à chegada versus o contado à saída — assim, uma toalha em falta é uma linha num relatório, não uma discussão.</p>
+        </div>
+        <div class="feature">
+          <h4>Problemas durante a estadia</h4>
+          <p>Os hóspedes podem comunicar um problema a qualquer momento, não só no início e no fim. Os proprietários tratam-no através de um fluxo de estados e as suas respostas aparecem do lado do hóspede.</p>
+        </div>
+        <div class="feature">
+          <h4>Painel e aplicação do proprietário</h4>
+          <p>Imóveis com um fluxo de estados, estadias com códigos de acesso gerados, relatórios de check-in e check-out, avaliações estruturadas com médias por categoria e uma aplicação Expo para iOS e Android com notificações push nativas.</p>
+        </div>
+        <div class="feature">
+          <h4>Um registo de auditoria que se aguenta</h4>
+          <p>Cada imóvel tem uma cronologia onde só se pode acrescentar, garantida por um trigger da base de dados e não por convenção, além de alertas no check-in, em problemas novos, no check-out e nas avaliações.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Entrar</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-landing.jpg" alt="Página inicial do StayLedger: 'A shared record of your property, every stay', com uma caixa de código de acesso para hóspedes e registo para proprietários" loading="lazy" width="1528" height="955"></div>
+          <figcaption>Duas portas de entrada — os hóspedes introduzem um código de acesso, os proprietários iniciam sessão.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-otp.jpg" alt="Uma confirmação de código enviado, com o contacto mascarado, e um código de seis dígitos a ser introduzido" loading="lazy" width="950" height="594"></div>
+          <figcaption>O código de acesso não chega sozinho — um código de uso único é enviado para o contacto da reserva.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">A estadia, no celular do hóspede</p>
+      <div class="shots phone browser">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-m-rules.jpg" alt="Passo 1 de 3: três regras da casa e um botão 'I agree — show me the code'" loading="lazy" width="424" height="836"></div>
+          <figcaption>Primeiro as regras da casa — a aceitação fica registada com data e hora.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-m-checkin.jpg" alt="Percurso de check-in com um atalho 'All good — check me in' e botões 'Flag a problem' em cada item" loading="lazy" width="424" height="836"></div>
+          <figcaption>Check-in: um toque se estiver tudo bem, ou assinalar itens face às quantidades esperadas.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-m-checked-in.jpg" alt="'You're all checked in' com a hora registada e uma contagem decrescente para o check-out" loading="lazy" width="424" height="836"></div>
+          <figcaption>Registado com a hora — depois, uma contagem decrescente para o check-out.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-m-checkout-done.jpg" alt="Todas as tarefas de check-out marcadas e a declaração do estado do imóvel confirmada" loading="lazy" width="424" height="836"></div>
+          <figcaption>Uma declaração assinada do estado em que deixaram o imóvel.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-m-review.jpg" alt="Formulário de avaliação com uma classificação geral e estrelas por categoria" loading="lazy" width="424" height="836"></div>
+          <figcaption>Uma avaliação estruturada, pontuada por categoria.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">Lado do proprietário</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-o-dashboard.jpg" alt="Visão geral do proprietário: contagens de imóveis, ocupação, check-ins e problemas em aberto, chegadas de hoje e problemas que precisam de atenção" loading="lazy" width="1389" height="764"></div>
+          <figcaption>O dia do proprietário num relance — chegadas, saídas e o que precisa de atenção.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-o-stay.jpg" alt="Detalhe da estadia: percurso de check-in com quantidades esperadas e contadas por item, código de acesso do hóspede e dados da reserva" loading="lazy" width="1316" height="936"></div>
+          <figcaption>Cada estadia: esperado versus contado em cada item, mais o link de acesso do hóspede.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-o-timeline.jpg" alt="Respostas do hóspede no check-out e uma cronologia da estadia, só de acrescentar, desde a criação até à avaliação" loading="lazy" width="840" height="790"></div>
+          <figcaption>A cronologia da estadia — cada passo com data e hora, e não pode ser editada.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/sl-o-reviews.jpg" alt="Página de avaliações com médias por categoria e avaliações individuais de hóspedes" loading="lazy" width="1272" height="790"></div>
+          <figcaption>Avaliações com a média por categoria em todas as estadias.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Next.js 16 · App Router</b>   stayledger.godjitech.com on Netlify
+    ├── /stay/[code]           portal do hóspede — OTP, check-in, problemas, check-out, avaliação
+    ├── /dashboard             proprietário — imóveis, estadias, inventário, problemas, avaliações
+    ├── /admin                 administração da plataforma, entre clientes
+    ├── server actions         todas as escritas, validadas com zod
+    └── web-push               PWA instalável com push para proprietários
+
+  <b>Expo · React Native</b>   aplicação do proprietário → iOS + Android
+    ├── expo-router            imóveis · estadias · problemas · avaliações
+    ├── expo-image-picker      fotografias do imóvel e do inventário
+    └── expo-notifications     push nativo via Expo → APNs / FCM
+
+  <b>Supabase</b>   Postgres · autenticação · segurança ao nível da linha · armazenamento
+    ├── RLS em todas as tabelas   proprietários delimitados pela base de dados, não pela aplicação
+    ├── audit_events           só de acrescentar, garantido por trigger
+    ├── bucket de media privado   imagens só através de URLs assinados de curta duração
+    └── início de sessão com Google + Apple para proprietários</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Dois modelos de autenticação, de propósito. Os proprietários iniciam sessão através do Supabase Auth e cada consulta
+          leva a sua sessão, por isso é a segurança ao nível da linha do Postgres que delimita o acesso — um proprietário não
+          consegue ler as linhas de outro, mesmo que o código da aplicação tenha um erro. Os hóspedes nunca têm conta: recebem
+          um cookie de sessão assinado e revogável, limitado a uma estadia, e todas as consultas do hóspede passam por um único
+          módulo de acesso a dados que filtra pela estadia que a sessão comprova.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Um código de acesso não chega</h3>
+      <p>
+        Os códigos de acesso acabam reencaminhados. Por isso, o código só leva o hóspede até à porta do percurso — depois
+        tem de ter acesso ao e-mail ou telefone que o proprietário registou na reserva. Os códigos de uso único são guardados
+        como hash com pepper, expiram em dez minutos, permitem cinco tentativas e são invalidados quando é emitido um novo.
+        As palavras-passe do Wi-Fi e o código da porta nunca chegam a um hóspede que não passou essa verificação.
+      </p>
+
+      <h3>Um registo que nenhum dos lados pode editar</h3>
+      <p>
+        A cronologia só vale alguma coisa se não puder ser reescrita depois de começar uma disputa. Alterações e
+        eliminações na tabela de auditoria lançam uma excepção ao nível da base de dados, por isso "só de acrescentar" é uma
+        propriedade do esquema, não uma promessa no código.
+      </p>
+
+      <h3>Pensado para um hóspede à porta, no escuro</h3>
+      <p>
+        O código do cofre das chaves começou perdido num parágrafo das instruções de chegada. Passou a ser um campo
+        próprio para poder ser mostrado em grande, fixado no ecrã e copiado com um toque — as três coisas de que
+        alguém com uma mala e o celular quase sem bateria realmente precisa.
+      </p>
+
+      <h3>Duas interfaces para o proprietário, uma só fonte de verdade</h3>
+      <p>
+        A aplicação Expo comunica com o mesmo projecto Supabase, com a mesma anon key e a mesma segurança ao nível
+        da linha que o painel web. Não há nenhuma service-role key no dispositivo nem nenhuma API à medida para
+        manter sincronizada — a base de dados é o contrato. Os hóspedes ficam na web, que é precisamente o objectivo
+        do design com link e OTP.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">zod</span><span class="tag">Expo</span>
+        <span class="tag">React Native</span><span class="tag">expo-router</span><span class="tag">Supabase</span>
+        <span class="tag">PostgreSQL</span><span class="tag">Segurança ao nível da linha (RLS)</span><span class="tag">Web Push</span>
+        <span class="tag">PWA</span><span class="tag">Netlify</span><span class="tag">iOS</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="tally.html">
+        Seguinte: Tally
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

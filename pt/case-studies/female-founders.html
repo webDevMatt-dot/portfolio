@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aplicação móvel da Female Founders Initiative Global — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Uma plataforma de comunidade de membros para mulheres fundadoras: aplicação móvel em Flutter, backend Django/DRF, eventos e bilhética, acesso por níveis, chat e uma consola de administração completa.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/female-founders.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/female-founders.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/female-founders.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/female-founders.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="webDevMatt, página inicial"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/female-founders.html" hreflang="en" lang="en">EN</a><a href="female-founders.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Plataforma e mobile</div>
+      <h1 class="reveal">Aplicação móvel da Female Founders Initiative Global</h1>
+      <p class="tagline reveal">
+        Uma plataforma de comunidade de membros para mulheres fundadoras — uma aplicação Flutter para membros e administradores,
+        apoiada por um serviço Django que trata da autenticação, eventos, bilhética, pagamentos, mensagens e moderação.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Full-stack e mobile</dd></div>
+        <div><dt>Plataformas</dt><dd>iOS · Android · API</dd></div>
+        <div><dt>Backend</dt><dd>Django + DRF</dd></div>
+        <div><dt>Aplicação</dt><dd>Flutter</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Obter a aplicação:</span>
+        <a href="https://play.google.com/store/apps/details?id=com.ffiglobal.mobile_app" target="_blank" rel="noopener">Google Play</a>
+        <span>·</span>
+        <a href="https://apps.apple.com/za/app/female-founders-initiative-glo/id6759861790" target="_blank" rel="noopener">App Store</a>
+        <span>— a aplicação ao vivo evolui de forma independente; esta página documenta o trabalho tal como o entreguei.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O pedido</h2>
+      <p>
+        A FFIG precisava de mais do que um site. A organização realiza eventos, selecciona recursos e liga
+        uma comunidade de fundadoras de várias regiões — e tudo isso era coordenado à mão em
+        ferramentas desligadas umas das outras.
+      </p>
+      <p>
+        O objectivo era um único produto onde os membros pudessem <strong>descobrir eventos e pagar por eles</strong>,
+        <strong>encontrar-se e trocar mensagens</strong> e <strong>aceder a conteúdo por níveis</strong>, enquanto
+        a equipa da FFIG gere toda a operação a partir de uma consola de administração em vez de uma folha de cálculo.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Registo e identidade</h4>
+          <p>Registo, verificação por OTP, início de sessão e recuperação da palavra-passe, com gestão de sessões nas duas plataformas móveis.</p>
+        </div>
+        <div class="feature">
+          <h4>Adesão por níveis</h4>
+          <p>Níveis Free, Standard, Premium e Admin. As regras de acesso estão centralizadas num único serviço de adesão, para que os direitos de acesso sejam coerentes em todo o lado.</p>
+        </div>
+        <div class="feature">
+          <h4>Eventos e bilhética</h4>
+          <p>Descoberta de eventos, confirmação de presença e compra de bilhetes, vários tipos de bilhete, gestão de oradores e de agenda, e ainda verificação de bilhetes por código QR à entrada.</p>
+        </div>
+        <div class="feature">
+          <h4>Directório e mensagens</h4>
+          <p>Directório de membros com perfis públicos, mensagens directas para membros premium e chat da comunidade.</p>
+        </div>
+        <div class="feature">
+          <h4>Espaços de conteúdo</h4>
+          <p>Um feed ao estilo de stories e reels para membros premium, e um arquivo de recursos com revistas, masterclasses e newsletters.</p>
+        </div>
+        <div class="feature">
+          <h4>Consola de administração</h4>
+          <p>Controlo dos módulos da página inicial, aprovação de conteúdo comercial e de marketing, moderação de denúncias, gestão de utilizadores e de registos de início de sessão, estatísticas e registos de compra de bilhetes.</p>
+        </div>
+      </div>
+
+      <h3>E a camada de operações</h3>
+      <p>
+        A parte que decide se um produto sobrevive ao contacto com uma equipa real. Nada disto é
+        visível para o utilizador; tudo isto é o que impede o cliente de me ligar todas as semanas.
+      </p>
+      <div class="features">
+        <div class="feature">
+          <h4>Agendador de mensagens</h4>
+          <p>Anúncios recorrentes publicados segundo um calendário, com tratamento explícito de fusos horários, para que um lembrete de sexta-feira às 10:00 SAST signifique o mesmo para todos os administradores.</p>
+        </div>
+        <div class="feature">
+          <h4>Monitorização da entrega de e-mails</h4>
+          <p>Cada envio transaccional registado como entregue, falhado ou atrasado, filtrável por origem. Quando um membro diz que nunca recebeu o lembrete, há uma resposta.</p>
+        </div>
+        <div class="feature">
+          <h4>Estatísticas de retenção</h4>
+          <p>Actividade por membro — última visita, dias activos em 7/30/total, nível, se tem um dispositivo registado — com grupos inactivos há 30 e há 90 dias para voltar a envolvê-los.</p>
+        </div>
+        <div class="feature">
+          <h4>Controlo de versões publicadas</h4>
+          <p>Versões das lojas sincronizadas a partir da App Store e da Play Store, com um aviso de actualização que pode ser tornado obrigatório — a saída de emergência quando uma versão tem de ser retirada depressa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <p>
+        Um monorepo que separa o cliente Flutter de um conjunto de aplicações de domínio Django, cada uma responsável por uma parte
+        do produto, em vez de um único serviço gigante.
+      </p>
+      <div class="arch">
+<pre>  <b>mobile_app/</b>  Flutter — interface, serviços da aplicação, regras de adesão
+        │
+        │  REST (DRF)
+        ▼
+  <b>Aplicações de domínio Django</b>
+    ├── authentication/   registo · OTP · início de sessão · recuperação
+    ├── members/          perfis · directório · aprovações
+    ├── events/           listagens · bilhetes · verificação QR
+    ├── payments/         fluxo de compra · registos
+    ├── chat/             mensagens directas · comunidade
+    ├── community/        sondagens · questionários
+    ├── resources/        arquivo · anexos de media
+    └── home/             hero · destaques · alertas · ticker
+        │
+        ▼
+  <b>Ops</b>  notificações push · universal links · API de estatísticas</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Os direitos de acesso dos membros vivem num único serviço em vez de serem verificados avulso em cada ecrã.
+          Acrescentar um nível ou mudar uma funcionalidade de nível é uma alteração num só ficheiro, não uma caça pela
+          camada de interface — o que conta num produto cujo modelo comercial ainda está a ser afinado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Bilhética que funciona offline à entrada</h3>
+      <p>
+        Os bilhetes levam um código QR que os administradores lêem para validar a entrada. O wifi dos locais não é fiável, por isso
+        a verificação tinha de se degradar com elegância em vez de deixar alguém bloqueado à porta.
+      </p>
+
+      <h3>Pagamentos e notificações push, em conjunto</h3>
+      <p>
+        Os fluxos de compra e as notificações push são os dois subsistemas onde uma falha silenciosa custa dinheiro
+        real ou confiança real. Ambos ganharam um manual de operações que cobre a rotação de credenciais, os modos de falha
+        e como recuperar uma transacção encalhada — documentação com que a equipa do cliente consegue agir sem mim.
+      </p>
+
+      <h3>Universal links em duas lojas</h3>
+      <p>
+        Os links partilhados tinham de abrir a aplicação quando instalada e, caso contrário, recorrer à web, tanto em
+        iOS como em Android — o que implica ficheiros de associação, domínios assinados e tratamento específico de cada loja.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">iOS</span>
+        <span class="tag">Android</span><span class="tag">Python</span><span class="tag">Django</span>
+        <span class="tag">Django REST Framework</span><span class="tag">PostgreSQL</span>
+        <span class="tag">APIs de pagamento</span><span class="tag">Notificações push</span>
+        <span class="tag">Universal links</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Capturas de ecrã</h2>
+      <p class="sec-sub" style="margin-bottom:24px">
+        A aplicação para os membros e, depois, as ferramentas de administração e operações por trás dela.
+      </p>
+      <div class="shots phone">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-home.jpg" alt="Página inicial do portal de membros com carrossel de anúncios e contagem decrescente para o evento" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Início — anúncios, ticker de notícias, contagem decrescente para o próximo evento</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-events.jpg" alt="Lista de eventos com pesquisa" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Eventos — descoberta e pesquisa</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-community.jpg" alt="Directório de membros com filtros" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Directório — membros, rede, pedidos, sondagens</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-messages.jpg" alt="Mensagens com conversas da comunidade, premium e directas" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Mensagens — comunidade e mensagens directas limitadas por nível</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-feed.jpg" alt="Feed de conteúdo premium sem conteúdo" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Feed premium — incluindo o seu estado vazio</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-admin.jpg" alt="Lista de ferramentas do painel de administração" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Administração — módulos da página inicial, alertas, destaques</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-scheduler.jpg" alt="Agendador de mensagens recorrentes" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Agendador — publicações recorrentes com tratamento de fusos horários</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-usage.jpg" alt="Acompanhamento da actividade e retenção dos membros" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Utilização — actividade, grupos de retenção, nível</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-email.jpg" alt="Registo de entrega de e-mails com os estados entregue, falhado e atrasado" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Entrega de e-mails — entregue / falhado / atrasado</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ffig-updates.jpg" alt="Controlo de versões da aplicação sincronizado a partir das lojas" loading="lazy" width="760" height="1646"></div>
+          <figcaption>Versões — sincronização com as lojas e actualizações obrigatórias</figcaption>
+        </figure>
+      </div>
+      <p class="redaction-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Os nomes, as fotografias e os endereços de e-mail dos membros estão desfocados em todas as imagens. São capturas de um
+        sistema em produção com membros reais, por isso todos os dados pessoais foram ocultados — ficam apenas
+        a estrutura e as métricas que não identificam ninguém.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="neeps-group.html">
+        Seguinte: Neeps Group
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

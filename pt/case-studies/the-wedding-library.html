@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wedding Library — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Uma plataforma de planeamento de casamentos — site em Next.js e aplicação Expo para iPhone e Android sobre um único backend Supabase — com convidados e confirmações de presença, convites por e-mail com design próprio, álbum de fotos partilhado, programa ao vivo, lista de presentes, controlo de entrada e um mercado de fornecedores.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/the-wedding-library.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/the-wedding-library.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/the-wedding-library.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/the-wedding-library.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/the-wedding-library.html" hreflang="en" lang="en">EN</a><a href="the-wedding-library.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Web, mobile e mercado de fornecedores</div>
+      <h1 class="reveal">The Wedding Library</h1>
+      <p class="tagline reveal">
+        Planeie. Encontre. Financie. Recorde. Uma só plataforma para o casamento inteiro — o planeamento
+        dos noivos, os convites e as fotos dos convidados, as pessoas à entrada e os fornecedores que
+        fazem o dia acontecer.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Papel</dt><dd>Produto, design e full-stack</dd></div>
+        <div><dt>Web</dt><dd>Next.js 16 · React 19</dd></div>
+        <div><dt>Aplicação</dt><dd>Expo · React Native</dd></div>
+        <div><dt>Backend</dt><dd>Supabase · Postgres</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Ao vivo:</span>
+        <a href="https://weddings.godjitech.com/" target="_blank" rel="noopener">weddings.godjitech.com</a>
+        <span>· <a href="https://apps.apple.com/app/id6811011359" target="_blank" rel="noopener">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.godjitech.weddinglibrary" target="_blank" rel="noopener">Google Play</a> — um produto da Godji Tech.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        Um casamento é planeado em uma dúzia de ferramentas que não comunicam entre si: uma folha de
+        cálculo para a lista de convidados, o WhatsApp para os convites, outro site para a lista de
+        presentes, um álbum partilhado que ninguém encontra e fornecedores geridos por e-mail. Os noivos
+        acabam por ser a camada de integração.
+      </p>
+      <p>
+        E os casamentos para os quais isto foi feito não são um só evento. Um casamento na África Austral
+        é muitas vezes uma cerimónia tradicional <em>e</em> um casamento civil e religioso, com
+        negociações de lobolo ou roora, roupas da família encomendadas em quantidade, famílias inteiras
+        convidadas como uma só e convidados que chegam com um celular em vez de um cartão impresso. O
+        objectivo era <strong>um só lugar que trata de tudo, nas palavras dos próprios noivos</strong> —
+        e que os convidados possam usar sem criar uma conta.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Convidados e confirmações</h4>
+          <p>Cada agregado familiar como uma só entrada, importação em massa com detecção de duplicados, links de convite por convidado e uma pesquisa por nome que encontra "Admire And Wife Musonza" por qualquer um dos nomes — com um "qual é o seu?" para escolher quando há vários resultados.</p>
+        </div>
+        <div class="feature">
+          <h4>Convites com design</h4>
+          <p>Cinco modelos, o texto dos próprios noivos na primeira pessoa, uma assinatura desenhada por cada um a partir da sua própria conta e uma pré-visualização ao vivo do e-mail exacto que é enviado — em modo claro e escuro.</p>
+        </div>
+        <div class="feature">
+          <h4>Álbum partilhado</h4>
+          <p>Os convidados entram com um código do casamento, tiram ou carregam fotos e vídeos curtos, e tudo fica agrupado pelos momentos do dia. As fotos são reduzidas no celular antes de passarem pelo wifi do local.</p>
+        </div>
+        <div class="feature">
+          <h4>Ao vivo no dia</h4>
+          <p>O programa destaca o que está a acontecer agora e o que vem a seguir, no fuso horário do local, com um "painel do dia" escuro para a mesa principal e lembretes locais que funcionam sem rede.</p>
+        </div>
+        <div class="feature">
+          <h4>Entrada e check-in</h4>
+          <p>Os casamentos só para convidados têm uma equipa de entrada com códigos pessoais, passes de entrada com código QR para cada convidado, check-in por leitura ou pesquisa e uma contagem ao vivo para os noivos.</p>
+        </div>
+        <div class="feature">
+          <h4>Tradições, orçamento e fornecedores</h4>
+          <p>Planeamento do lobolo e das roupas no vocabulário próprio de cada tradição, um orçamento, uma lista de presentes com promessas de contribuição e um mercado de fornecedores com pedidos de informação, orçamentos detalhados, reservas e planos de pagamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Para os noivos</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-home.jpg" alt="Página inicial da The Wedding Library: 'The whole wedding, in one place' com os cartões 'Plan it', 'Find it', 'Fund it' e 'Remember it'" loading="lazy" width="1221" height="845"></div>
+          <figcaption>Planeie. Encontre. Financie. Recorde.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-dashboard.jpg" alt="Painel dos noivos com os dias que faltam, partilha do site, próximas tarefas e progresso das confirmações de presença" loading="lazy" width="1178" height="900"></div>
+          <figcaption>A visão geral dos noivos — contagem decrescente, o que vem a seguir e quem já respondeu.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-designer.jpg" alt="Editor de convites com cinco modelos, cor de destaque, tipo de letra e pré-visualização ao vivo do e-mail" loading="lazy" width="1192" height="893"></div>
+          <figcaption>Escolha um modelo e veja o e-mail exacto que cada convidado vai receber.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-invitation-email.jpg" alt="O e-mail de convite num portátil e num celular: os nomes sobre uma foto de alianças, detalhes em três colunas, um botão cor de vinho, o código do casamento e uma faixa da aplicação" loading="lazy" width="1021" height="1386"></div>
+          <figcaption>O e-mail de convite tal como é enviado — no portátil e no celular.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">Para os convidados</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-website.jpg" alt="Topo do site do casamento com os nomes dos noivos, a data, o local, a contagem decrescente e uma barra de confirmação de presença" loading="lazy" width="1379" height="828"></div>
+          <figcaption>Cada casal recebe um site do casamento.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-rsvp.jpg" alt="Página de confirmação de presença que pede o nome do convidado para encontrar o convite" loading="lazy" width="832" height="520"></div>
+          <figcaption>Os convidados escrevem o próprio nome — o convite é encontrado mesmo que tenha sido endereçado ao parceiro.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-registry.jpg" alt="Lista de presentes com filtros de preço e disponibilidade e três presentes para os quais contribuir" loading="lazy" width="883" height="957"></div>
+          <figcaption>Uma lista de presentes com filtros, barras de progresso e um fundo para a lua-de-mel.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-contribute.jpg" alt="Formulário de contribuição para um presente com valor, nome, e-mail opcional e uma mensagem para os noivos" loading="lazy" width="1011" height="632"></div>
+          <figcaption>As contribuições são prometidas aqui e pagas por transferência bancária — nada é cobrado no site.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No dia</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-pass.jpg" alt="Passe de entrada do convidado com código QR, o nome do convidado e o número de pessoas admitidas" loading="lazy" width="896" height="560"></div>
+          <figcaption>Um passe de entrada com código QR para a porta.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-app-code.jpg" alt="Painel 'Get the app' com o código do casamento, parcialmente desfocado, e um botão 'Open in the app'" loading="lazy" width="787" height="427"></div>
+          <figcaption>O código do casamento abre o dia na aplicação.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/twl-camera.jpg" alt="Página da câmara do convidado com as opções 'Take a photo', 'Choose from phone' e câmara dentro da aplicação" loading="lazy" width="744" height="490"></div>
+          <figcaption>A câmara do convidado — as fotos vão directamente para o álbum dos noivos.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Next.js 16 · App Router</b>   weddings.godjitech.com no Netlify
+    ├── server actions        todas as escritas, com erros em linguagem simples
+    ├── área dos noivos        convidados, lugares, entrada, orçamento, tradições…
+    ├── páginas do convidado   /i/&lt;token&gt; convite + confirmação, /w/&lt;slug&gt; site
+    ├── consola do fornecedor  perfil, pacotes, pedidos, orçamentos, reservas
+    └── next/og                banners de convite por casal em PNG
+
+  <b>Expo · React Native</b>   um só código → iOS + Android (ambos ao vivo)
+    ├── expo-router            fluxos de noivos · convidado · entrada · fornecedor
+    ├── expo-camera / video    captura para o álbum, leitura de QR na entrada
+    ├── expo-notifications     lembretes no dia, notificações push
+    └── EAS Build + Update     versões para as lojas e correcções over-the-air
+
+  <b>Supabase</b>   Postgres · auth · segurança ao nível da linha (RLS) · storage
+    ├── mais de 50 migrações   papéis, permissões, RPCs security-definer
+    ├── início de sessão com Google + Apple, e-mails de auth com a marca via SMTP próprio
+    └── acesso de convidados e entrada   tokens bearer, nunca contas completas</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Os convidados e a equipa de entrada nunca recebem contas. O link de convite de um convidado e o
+          código de um membro da equipa de entrada são tokens bearer verificados dentro de funções
+          security-definer, por isso um casamento com trezentos convidados não precisa de trezentos
+          registos — e um link que vaze só consegue chegar ao seu próprio casamento.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Permissões que as pessoas conseguem ver</h3>
+      <p>
+        Os noivos convidam organizadores e familiares com poderes diferentes — co-proprietário, editor com
+        opções para dinheiro, fornecedores e anúncios, ou só leitura. A base de dados aplicava tudo isso
+        desde o início; o trabalho foi pôr os ecrãs de acordo, para que um ajudante veja um botão
+        desactivado com uma razão, em vez de clicar e ver que nada acontece.
+      </p>
+
+      <h3>O e-mail não é um navegador</h3>
+      <p>
+        O convite tinha de parecer um cartão impresso no Apple Mail, no Gmail na web e no modo escuro do
+        Gmail num celular — que ignora media queries, descarta imagens de fundo e muda a cor do texto. A
+        resposta foram tabelas, blocos fluidos que se empilham sem CSS e gerar no servidor, como imagem,
+        o único texto que fica sobre uma foto.
+      </p>
+
+      <h3>A hora é a hora do local</h3>
+      <p>
+        O "a acontecer agora" é calculado no fuso horário do casamento, não no do celular, para que o
+        convidado que veio de avião e o primo que mora ao lado vejam o mesmo programa. As datas são
+        apresentadas com um locale fixo no servidor e no navegador, para evitar diferenças de hidratação.
+      </p>
+
+      <h3>Duas plataformas a partir de um só backend</h3>
+      <p>
+        O site e a aplicação partilham todas as regras através da base de dados, em vez de as duplicarem
+        em dois códigos. A aplicação recebe correcções só de JS over-the-air; um script de lançamento
+        verifica a configuração nativa e recusa uma actualização OTA que precise de um novo binário.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Expo</span><span class="tag">React Native</span>
+        <span class="tag">expo-router</span><span class="tag">Supabase</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Segurança ao nível da linha (RLS)</span><span class="tag">EAS Build</span><span class="tag">EAS Update</span>
+        <span class="tag">Netlify</span><span class="tag">Playwright</span><span class="tag">GitHub Actions</span>
+        <span class="tag">iOS</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="dookie-deluxe.html">
+        A seguir: Dookie Deluxe
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My ADA — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Uma aplicação para os membros de uma igreja em Moçambique, nas duas lojas de aplicações: chat e grupos, a Actualização dos Apóstolos como canal, uma Bíblia em línguas locais com pacotes offline, ofertas, eventos e ferramentas para dirigentes — React Native sobre um ERP em Django, com actualizações remotas diárias.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/my-ada.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/my-ada.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/my-ada.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/my-ada.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/my-ada.html" hreflang="en" lang="en">EN</a><a href="my-ada.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Aplicação móvel e plataforma</div>
+      <h1 class="reveal">My ADA</h1>
+      <p class="tagline reveal">
+        A aplicação dos membros de uma igreja nacional em Moçambique — uma comunidade ao nível do WhatsApp, a
+        palavra semanal do Apóstolo como canal, uma Bíblia em línguas locais que funciona offline, ofertas por
+        M-Pesa e ferramentas para os dirigentes de <strong>1&#8239;508 assembleias</strong>. Nas duas lojas,
+        com actualizações remotas quase todos os dias.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Mobile, backend e engenharia de lançamentos</dd></div>
+        <div><dt>Aplicação</dt><dd>React Native · Expo</dd></div>
+        <div><dt>Backend</dt><dd>Django · DRF · PostgreSQL · WebSockets</dd></div>
+        <div><dt>Alojamento</dt><dd>AWS (EC2, RDS, S3) · Cidade do Cabo</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Ao vivo:</span>
+        <a href="https://apps.apple.com/app/myada-avante-na-f%C3%A9/id6804218181" target="_blank" rel="noopener">App Store</a>
+        <span>·</span>
+        <a href="https://play.google.com/store/apps/details?id=com.giftluis.adafinance" target="_blank" rel="noopener">Google Play</a>
+        <span>— versão 3.0.4, em português e inglês, conforme o idioma do celular.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O desafio</h2>
+      <p>
+        A denominação já tinha um back office (o seu ERP, em que também colaboro) e um site público.
+        O que não tinha era uma forma de chegar directamente aos membros: a actualização semanal do Apóstolo
+        circulava como PDF reencaminhado no WhatsApp, as conversas viviam em dezenas de grupos não oficiais,
+        e um tesoureiro num distrito sem fibra óptica não tinha como declarar o que foi recolhido no
+        domingo a não ser por chamada telefónica.
+      </p>
+      <p>
+        A aplicação tinha de ser a <strong>porta de entrada do membro</strong> para a igreja: dois toques até
+        tudo o que importa, na sua língua, num celular Android barato com uma ligação lenta — e
+        tinha de ser lançada e melhorada continuamente, sem esperar semanas pela revisão das lojas.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+
+      <h3>Para os membros</h3>
+      <div class="features">
+        <div class="feature">
+          <h4>Uma comunidade que parece o WhatsApp</h4>
+          <p>Chats nacionais, provinciais, distritais e de assembleia, mais grupos e mensagens directas: notas de voz, fotos, vídeo, documentos, GIFs e stickers, citações, reencaminhamento, confirmações de leitura, mensagens marcadas com estrela e fixadas, rascunhos, pesquisa, um visualizador de media em ecrã inteiro com partilhar e guardar, e informações do grupo com uma barra A–Z para percorrer os membros.</p>
+        </div>
+        <div class="feature">
+          <h4>A Actualização dos Apóstolos como canal</h4>
+          <p>A palavra de cada semana chega como uma publicação num canal, com reacções e comentários em fio, enviada uma vez a todos os membros e replicada no site — importada da fonte do ministério, traduzida automaticamente para português num primeiro rascunho e revista pela equipa.</p>
+        </div>
+        <div class="feature">
+          <h4>Uma Bíblia que funciona sem rede</h4>
+          <p>KJV e versões licenciadas da YouVersion, incluindo Makhuwa-Meetto, Sena e Shona; pacotes com a versão completa transferidos por Wi-Fi e pesquisados no próprio celular; destaques, marcadores, cartões de versículos, leitura acompanhada, planos de leitura com sequências de dias, e um widget com a palavra do dia no ecrã principal.</p>
+        </div>
+        <div class="feature">
+          <h4>Ofertas, eventos e vida da igreja</h4>
+          <p>Ofertar por M-Pesa ou declarar ao tesoureiro; eventos e Grandes Domingos com confirmação de presença; presenças por código QR; encontrar a igreja mais próxima num mapa ao vivo; televisão ao vivo com imagem sobre imagem; notas com escrita à mão; sondagens; recursos e publicações da igreja; o directório de negócios ACBF.</p>
+        </div>
+        <div class="feature">
+          <h4>O Meu Espaço e um perfil que é seu</h4>
+          <p>Um painel pessoal, identificação digital, recibos, notificações, notas, reuniões e eventos; pedidos de aconselhamento, media, transferências e acesso. Temas claro, escuro e preto, a sua própria cor de destaque, bloqueio da aplicação com Face ID ou PIN, e uma opção de privacidade para ser encontrado pelo nome.</p>
+        </div>
+      </div>
+
+      <h3>Para dirigentes e tesoureiros</h3>
+      <div class="features">
+        <div class="feature">
+          <h4>Contribuir sem sair do banco da igreja</h4>
+          <p>Submissões colectivas com comprovativo de pagamento, extractos dos contribuintes, relatórios de quotas da assembleia e nacionais, caixa de aprovações — o mesmo livro de contas que a equipa financeira fecha todos os meses, ao alcance de um celular.</p>
+        </div>
+        <div class="feature">
+          <h4>Pôr a igreja no mapa</h4>
+          <p>Os dirigentes registam um ponto GPS e uma foto do seu templo; fica à espera numa caixa de aprovações, com alertas de precisão e histórico. Noventa por cento do mapa estava vazio quando começámos.</p>
+        </div>
+        <div class="feature">
+          <h4>Membros, visitantes, anúncios</h4>
+          <p>Aprovação e associação de membros, acompanhamento de visitantes, anunciar um Grande Domingo a um distrito ou província, ver quem vem e quem não pode vir.</p>
+        </div>
+        <div class="feature">
+          <h4>Contas que se gerem sozinhas</h4>
+          <p>Verificação do número de celular, início de sessão com Google e Apple, dois factores, regras de inactividade com um pedido de reactivação aprovado em qualquer um dos back offices, e eliminação da conta que mantém o histórico de compromissos de contribuição.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          O chat existe para que a igreja seja <em>dona</em> da sua comunidade e dos seus dados — não para superar
+          o WhatsApp. Por isso cada funcionalidade foi avaliada com um só teste: serve a igreja, e um
+          membro em Nampula com 3G iria usá-la? Tudo o que falhou esse teste (um leitor em formato de livro folheável, um
+          visualizador de documentos para vídeo) foi substituído pelo comportamento que as pessoas já conhecem.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="sec-sub" style="margin-bottom:24px">
+        Capturadas num celular real em produção. Os nomes e as fotos de outros membros estão desfocados ou substituídos
+        por nomes fictícios; só ficam a estrutura e o utilizador com sessão iniciada.
+      </p>
+      <div class="shots phone">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-home.jpg" alt="Início da My ADA: saudação, cartão com a palavra do dia, plano de leitura e atalhos de acesso rápido" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Início — palavra do dia, plano de leitura, acesso rápido</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-home-actions.jpg" alt="Continuação do início: ver a Ezekiel TV ao vivo, assinar o registo, anunciar um evento especial, mensagens por ler e próximos eventos" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Início — televisão ao vivo, assinar o registo, o que precisa de atenção</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-feed.jpg" alt="Canal da Actualização dos Apóstolos com uma foto, a carta da semana e reacções" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Actualização dos Apóstolos — um canal, não um livro folheável</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-bible.jpg" alt="Leitor da Bíblia: NIV, Êxodo 14 com o versículo 14 destacado, pesquisa, marcadores e controlos do plano de leitura" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Bíblia — versões, pesquisa, marcadores, destaques</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-live-tv.jpg" alt="Ezekiel TV a passar ao vivo com opções de imagem sobre imagem e ecrã inteiro" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Televisão ao vivo — imagem sobre imagem, continua a tocar enquanto lê</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-find-church.jpg" alt="Encontrar uma igreja perto de mim: mapa de Moçambique com marcadores e uma lista de 1&#8239;508 assembleias ordenadas por distância" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Encontrar uma igreja — 1&#8239;508 assembleias ordenadas por distância</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-menu.jpg" alt="Menu da My ADA: Actualização dos Apóstolos, Bíblia, Oração e Testemunho, Feed da igreja, Canais" loading="lazy" width="700" height="1514"></div>
+          <figcaption>My ADA — ler e orar, vida da igreja</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-connect.jpg" alt="Ligar-se a um crente: pesquisa por nome, nome de utilizador, celular ou e-mail, com Pedir ligação e Mensagem" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Ligar-se a um crente — encontrado pelo nome, aceite antes do chat</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-chats.jpg" alt="Lista de chats com grupos nacionais, de ministérios e de assembleias, e mensagens directas (nomes desfocados)" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Chats — nacionais, de ministérios, de assembleias e directos</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-group.jpg" alt="Informações do chat nacional: 399 membros, acções Pesquisar, Media e Silenciar, separadores Membros / Media / Definições" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Informações do grupo — acções rápidas, Membros / Media / Definições</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-space.jpg" alt="O Meu Espaço: painel pessoal, perfil e pertença, recibos, notificações, notas, reuniões" loading="lazy" width="700" height="1514"></div>
+          <figcaption>O Meu Espaço — o seu registo, agenda, pedidos e cuidado pastoral</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-profile.jpg" alt="Perfil com identificação digital, aparência (clara, escura, preta), cor de destaque e idioma" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Perfil — identificação digital, aparência, a sua cor</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/myada-security.jpg" alt="Definições de segurança: bloqueio da aplicação com Face ID, PIN da aplicação, alterar palavra-passe, convidar e partilhar" loading="lazy" width="700" height="1514"></div>
+          <figcaption>Segurança — bloqueio com Face ID, PIN, partilhar e avaliar</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <p>
+        A aplicação é um cliente do ERP da igreja, e não um serviço à parte. Tudo o que um membro
+        vê vem do mesmo back end em Django que as equipas de finanças e de recursos humanos usam — um só registo de
+        pessoas, igrejas e dinheiro.
+      </p>
+      <div class="arch">
+<pre>  <b>My ADA</b>  React Native · Expo 57 · um só runtime JS em iOS e Android
+     │  HTTPS (tokens restritos)       │  WebSocket (chat), polling como alternativa
+     ▼                                 ▼
+  <b>Finanças ERP</b>  Django 5 · DRF · gunicorn (recarga suave) · serviço em tempo real
+     │        │          │            │
+     ▼        ▼          ▼            ▼
+  <b>PostgreSQL</b>  <b>S3</b> media   <b>Expo Push</b>   <b>Website</b> (ada.org.mz)
+  no RDS     URLs        APNs / FCM    chave de serviço restrita:
+             assinadas                 actualizações, comentários,
+                                       saúde da aplicação, contas
+
+  <b>OTA</b>  as alterações de JS chegam em minutos a todos os celulares (Expo Updates);
+         as alterações nativas juntam-se em versões para as lojas a cada poucas semanas.</pre>
+      </div>
+
+      <h3>Quem pode fazer o quê</h3>
+      <p>
+        Um membro só vê o dinheiro da sua própria assembleia; um administrador distrital vê o seu
+        distrito; a sede vê tudo. O mesmo modelo de permissões que rege os relatórios do ERP
+        rege os ecrãs da aplicação, por isso acrescentar um relatório ao ERP torna-o disponível no celular para
+        exactamente as mesmas pessoas, sem um segundo livro de regras para manter em sintonia.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Lançar todos os dias para os celulares no bolso das pessoas</h3>
+      <p>
+        Entre 29 de Setembro e 19 de Outubro a aplicação passou da 2.4.4 para a 3.0.4 — dezasseis versões,
+        o primeiro lançamento na App Store, suporte para iPad e, depois, actualizações remotas diárias. O segredo foi
+        pôr as duas plataformas num <em>só</em> runtime, para que uma única publicação chegue a todos os celulares, e
+        manter uma linha rigorosa entre o que segue por actualização remota (quase tudo) e o que precisa de uma
+        versão para as lojas (módulos nativos, widgets, fornecedores de início de sessão).
+      </p>
+
+      <h3>Um chat que se porta bem numa rede fraca</h3>
+      <p>
+        Uma lista invertida, ancorada em baixo, que nunca salta quando o teclado ou uma citação muda de
+        altura; envios que tentam de novo sozinhos e dizem <em>porque</em> falharam em vez de "toque para
+        tentar de novo"; imagens que mostram um marcador de posição em vez de um balão vazio; um WebSocket para actualizações
+        ao vivo, com polling por baixo para quando a ligação não consegue abrir. Cada uma destas coisas foi uma
+        queixa de um membro real antes de ser uma funcionalidade.
+      </p>
+
+      <h3>Um vídeo no celular não é um documento</h3>
+      <p>
+        Os vídeos enviados como ficheiros abriam numa vista web que ficava preta durante vinte segundos. A solução foi um
+        visualizador de media a sério: só carrega o vídeo que está no ecrã, ocupa o ecrã inteiro como uma foto, um toque esconde
+        os controlos, e tem os seus próprios botões de reproduzir, avançar, silenciar e ecrã inteiro — mais uma correcção no
+        servidor para os ficheiros guardados com o tipo de conteúdo errado, para que os envios antigos também abrissem bem.
+      </p>
+
+      <h3>Não deixar as pessoas trancadas fora</h3>
+      <p>
+        Uma regra de inactividade que desactiva contas paradas é boa segurança e uma péssima primeira
+        impressão quando apanha um tesoureiro no fim do mês. Por isso a aplicação reconhece a resposta "desactivada",
+        oferece um pedido de reactivação com um só toque, e o pedido chega aos dois back offices, com uma
+        decisão que reactiva a conta e avisa o membro.
+      </p>
+
+      <h3>Uma Bíblia que respeita licenças e largura de banda</h3>
+      <p>
+        As Bíblias em línguas locais vêm da YouVersion sob licença, obtidas através da nossa API para que as chaves nunca
+        cheguem ao celular, e guardadas em cache por versão. Os pacotes com a versão completa são comprimidos com gzip e têm ETags, por isso uma
+        transferência de 4 MB por Wi-Fi dá a um membro a sua Bíblia para sempre — pesquisável sem distinguir acentos,
+        por palavras inteiras, mesmo em modo de voo.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">React Native</span><span class="tag">Expo 57</span><span class="tag">EAS Build &amp; Updates</span>
+        <span class="tag">iOS</span><span class="tag">Android</span><span class="tag">WidgetKit</span>
+        <span class="tag">Django 5</span><span class="tag">DRF</span><span class="tag">WebSockets</span>
+        <span class="tag">PostgreSQL</span><span class="tag">AWS EC2 · RDS · S3</span><span class="tag">Expo Push · APNs · FCM</span>
+        <span class="tag">M-Pesa</span><span class="tag">YouVersion API</span><span class="tag">Início de sessão Google e Apple</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="ada.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Site da ADA
+      </a>
+      <a href="be-africa.html">
+        Seguinte: BE Africa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

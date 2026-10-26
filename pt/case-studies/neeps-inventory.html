@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neeps Inventory — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Um sistema de inventário e requisição de equipamento para o Neeps Group — requisição e devolução em lote com uma só assinatura, assinatura à distância no celular de quem leva, com confirmação item a item e contestação do estado, leitura de códigos QR e fotos enviadas directamente do celular.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/neeps-inventory.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/neeps-inventory.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/neeps-inventory.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/neeps-inventory.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Início webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/neeps-inventory.html" hreflang="en" lang="en">EN</a><a href="neeps-inventory.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Ferramenta interna · Web e web móvel</div>
+      <h1 class="reveal">Neeps Inventory</h1>
+      <p class="tagline reveal">
+        Requisição de equipamento para uma equipa que movimenta muito material. Requisitar o material
+        de uma filmagem inteira com uma só assinatura, deixar a pessoa assinar no próprio celular, ler
+        etiquetas QR em vez de procurar, e enviar fotos dos equipamentos directamente do celular que as tirou.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Co-programador, com Nathaniel Luis</dd></div>
+        <div><dt>Backend</dt><dd>Django 5 · Python</dd></div>
+        <div><dt>Frontend</dt><dd>Bootstrap 5 · JS puro</dd></div>
+        <div><dt>Dados</dt><dd>PostgreSQL no Render</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Desenvolvido por <a href="https://github.com/Nathan-Luis" target="_blank" rel="noopener">Nathaniel Luis</a> em colaboração comigo, como ferramenta interna do Neeps Group, só com início de sessão. Os ecrãs abaixo usam dados de exemplo — todos os nomes e registos são fictícios.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        O Neeps Group precisava de um só lugar para controlar o seu equipamento — o que tem, quem o tem,
+        em que estado saiu e quando deve voltar. Eu e o Nathaniel Luis construímos esse sistema juntos:
+        um inventário em Django com etiquetas QR em cada equipamento e um registo assinado de cada requisição.
+      </p>
+      <p>
+        Requisitar equipamentos um a um funciona para um portátil. Não funciona para uma filmagem: nove
+        lentes, baterias, microfones e um gimbal significariam nove formulários e nove assinaturas,
+        desenhadas com o rato, por alguém que nem está sentado à secretária.
+      </p>
+      <p>
+        O objectivo era <strong>tornar a entrega e a recolha do equipamento tão rápidas como a própria passagem de mãos</strong>
+        — sem perder o registo. Cada item continua a precisar de uma pessoa, um estado, uma data e uma
+        assinatura; o trabalho foi conseguir tudo isso de uma só vez, em qualquer aparelho que esteja à mão.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construímos</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Requisição e devolução em lote</h4>
+          <p>Marque os equipamentos — ou clique no nome de uma pessoa para seleccionar tudo o que ela tem — e requisite-os ou devolva-os em conjunto. Uma assinatura, um registo por equipamento, gravados numa única transacção.</p>
+        </div>
+        <div class="feature">
+          <h4>Assinar no próprio celular</h4>
+          <p>Em vez de assinar com o rato, envie um link — ou mostre um código QR para ler na hora. Sem início de sessão: um link privado, de uso único, que expira ao fim de sete dias e pode ser substituído.</p>
+        </div>
+        <div class="feature">
+          <h4>Confirmar cada item, contestar o estado</h4>
+          <p>No celular, cada item precisa de uma resposta — "Está comigo" ou "Não está comigo" — e quem leva pode dizer que o estado não corresponde, com a sua própria avaliação e uma nota. As devoluções funcionam da mesma forma.</p>
+        </div>
+        <div class="feature">
+          <h4>Ler para requisitar ou devolver</h4>
+          <p>Aponte a câmara de um celular ou portátil para as etiquetas QR, use um leitor USB, ou escreva um número de série ou etiqueta de activo. Cada leitura entra numa lista com um bip; um toque abre a requisição ou devolução em lote.</p>
+        </div>
+        <div class="feature">
+          <h4>Fotos do celular, em directo</h4>
+          <p>"Adicionar fotos do celular" no formulário do equipamento mostra um código QR. As fotos tiradas no celular são reduzidas no próprio aparelho, carregadas, e aparecem no portátil em segundos — depois ficam guardadas com o equipamento.</p>
+        </div>
+        <div class="feature">
+          <h4>Um histórico que responde a perguntas</h4>
+          <p>Todas as requisições de sempre, com pesquisa em directo, filtros por estado e data e exportação CSV — quem o teve, quando voltou, com ou sem atraso, estado à saída → à entrada, e como cada parte assinou.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Requisitar um kit</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-devices.jpg" alt="Lista de equipamentos filtrada por 'canon' com as correspondências destacadas, dois equipamentos seleccionados como etiquetas e um botão 'Sign Out Selected (2)'" loading="lazy" width="1440" height="900"></div>
+          <figcaption>A pesquisa actualiza enquanto escreve; as escolhas mantêm-se entre pesquisas, mostradas como etiquetas.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-bulk-signout.jpg" alt="Formulário de requisição em lote para quatro equipamentos com pessoa, finalidade, data de devolução e a opção 'Send a signing link'" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Um só formulário para o kit inteiro — e a escolha entre assinar aqui ou enviar um link.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-link.jpg" alt="Página do link de assinatura com um código QR, botão de copiar e botões de WhatsApp, SMS, e-mail e partilha, à espera de uma assinatura" loading="lazy" width="1440" height="900"></div>
+          <figcaption>O link: ler o QR na hora, ou enviá-lo. A página actualiza-se sozinha quando a pessoa assina.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-link-signed.jpg" alt="Página do link assinado com a assinatura, dois itens confirmados, uma contestação do estado com a nota de quem leva e um item marcado como não recebido" loading="lazy" width="1440" height="900"></div>
+          <figcaption>O que voltou: confirmado, contestado com uma nota, e um item que a pessoa nunca recebeu.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No celular</p>
+      <div class="shots phone browser">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-m-sign.jpg" alt="Página no celular com dois itens, cada um com os botões 'Está comigo' e 'Não está comigo'; um assinalado com um problema" loading="lazy" width="848" height="1672"></div>
+          <figcaption>Cada item precisa de uma resposta antes de a pessoa poder assinar.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-m-sign-2.jpg" alt="Contestação do estado definida como Razoável com uma nota, uma assinatura desenhada com o dedo e uma confirmação marcada" loading="lazy" width="848" height="1672"></div>
+          <figcaption>Discordar do estado e depois assinar com o dedo.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-m-photos.jpg" alt="Página de fotos no celular com um grande botão 'Tirar uma foto' e três fotos enviadas" loading="lazy" width="848" height="1672"></div>
+          <figcaption>Fotos do equipamento: um botão grande, em directo no portátil.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-m-return.jpg" alt="Página de devolução com o estado registado na devolução, o estado à saída e uma nota de discordância" loading="lazy" width="848" height="1672"></div>
+          <figcaption>As devoluções também são assinadas — face ao estado registado no regresso.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-m-scan.jpg" alt="Página de leitura em modo de devolução com dois equipamentos adicionados por leitura" loading="lazy" width="848" height="1672"></div>
+          <figcaption>Ler etiquetas para montar uma lista de devolução.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No regresso</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-checkouts.jpg" alt="Painel de equipamentos requisitados com itens em atraso, indicadores de assinatura pendente e um botão 'Check In Selected'" loading="lazy" width="1440" height="900"></div>
+          <figcaption>O que está fora, o que está em atraso e o que ainda espera por uma assinatura.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-bulk-checkin.jpg" alt="Tabela de devolução em lote com o estado na devolução por equipamento, um atalho 'Same as when it left' e o passo de assinatura de quem devolve" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Estado na devolução por equipamento — com a contestação anterior de quem levou mesmo ali.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">Introdução mais rápida</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-scan.jpg" alt="Estação de leitura com três equipamentos lidos prontos a requisitar e um aviso de que um equipamento lido já está requisitado" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Câmara, leitor USB ou teclado — e um aviso quando uma leitura não encaixa no modo.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-add-phone.jpg" alt="Formulário de adicionar equipamento com um código QR e três fotos recebidas de um celular" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Preencher os detalhes no portátil enquanto as fotos chegam do celular.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">O registo</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-history.jpg" alt="Tabela do histórico de requisições com pesquisa, filtros por estado e data, exportação CSV e estado da assinatura em cada linha" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Todas as requisições, pesquisáveis e exportáveis.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/inv-device.jpg" alt="Página do equipamento a mostrar quem o tem, um indicador de assinado e uma galeria de fotos adicionadas a partir de um celular" loading="lazy" width="1440" height="900"></div>
+          <figcaption>Cada equipamento: quem o tem, se assinou, e as suas fotos.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Django 5.2</b>   renderizado no servidor, Bootstrap 5, alojado no Render
+    ├── /checkout/bulk/            um formulário → um DeviceCheckout por equipamento, de forma atómica
+    ├── /checkout/bulk-checkin/    estado + nota por equipamento, uma assinatura de devolução
+    ├── /checkout/history/         filtros + paginação, HTML parcial para pesquisa em directo, CSV
+    ├── /scan/  /scan/lookup/      URL do QR, token, n.º de série ou etiqueta de activo → equipamento + estado
+    └── /photos/session/           lado do portátil numa sessão de fotos do celular (QR, consulta, apagar)
+
+  <b>Páginas públicas, limitadas por token</b>   sem início de sessão — o UUID no URL é a credencial
+    ├── /sign/&lt;token&gt;/            confirmar cada item, contestar o estado, assinar (saída ou devolução)
+    └── /p/&lt;token&gt;/               tirar fotos, reduzir no celular, carregar com progresso
+
+  <b>Modelos</b>
+    ├── SignatureRequest           kind = sign-out | return, validade, signed_at, IP de quem assina
+    ├── DeviceCheckout             resposta por item, contestações, assinaturas de saída + devolução
+    ├── PhotoUploadSession         link de 12 horas, equipamento opcional
+    └── StagedPhoto                fotos à espera de um equipamento ainda não guardado
+
+  <b>Browser</b>   JS puro, sem passo de build
+    ├── BarcodeDetector → jsQR     descodificação QR nativa onde existe, alternativa nos outros casos
+    ├── redimensionar em canvas    JPEG de 2048px antes do carregamento
+    └── FormDraft                  gravação automática em localStorage, limpa só em caso de sucesso</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Um link de assinatura não prende o equipamento. Os equipamentos ficam requisitados no momento em
+          que o operador submete — porque, fisicamente, já saíram do edifício — e "à espera de assinatura"
+          é um estado visível no painel, na página do equipamento e no histórico, em vez de uma barreira.
+          A alternativa, manter os equipamentos "dentro" até alguém assinar mais tarde no celular, faria o
+          inventário mentir sobre onde as coisas realmente estão.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Uma assinatura, muitos registos honestos</h3>
+      <p>
+        Um lote é uma comodidade para quem assina, não um novo tipo de registo. A requisição em lote continua
+        a gravar uma requisição por equipamento, cada uma com a sua própria entrada no registo de auditoria,
+        por isso o histórico, o controlo de atrasos e a devolução funcionam exactamente como para equipamentos
+        individuais. O lote só existe como o pedido de assinatura que partilham — e é também daí que surgem
+        naturalmente "devolver tudo deste lote" e "um link de devolução por pessoa".
+      </p>
+
+      <h3>Duas assinaturas num só registo</h3>
+      <p>
+        Acrescentar assinaturas de devolução fez com que uma requisição passasse a ter dois actos independentes:
+        o que quem leva confirmou à saída e o que confirmou no regresso. Ficam guardados lado a lado — campos
+        separados de assinatura, contestação e link — para que assinar uma devolução nunca possa substituir o
+        que foi acordado na requisição, e um teste garante isso.
+      </p>
+
+      <h3>Ler códigos sem aplicação</h3>
+      <p>
+        As etiquetas QR já tinham um URL codificado, por isso o leitor aceita o URL completo, só o token, um
+        número de série ou uma etiqueta de activo. O Chrome no Android descodifica com o <code>BarcodeDetector</code>
+        nativo; nos restantes casos carrega o <code>jsQR</code> só quando é preciso. A mesma etiqueta fica no
+        enquadramento durante várias leituras, por isso as repetições são ignoradas durante uns segundos, e os
+        leitores USB funcionam sem mais nada porque escrevem no campo e carregam em Enter.
+      </p>
+
+      <h3>Nada se perde ao actualizar a página</h3>
+      <p>
+        Todos os formulários com vários passos gravam automaticamente — campos, selecções e até uma assinatura
+        meio desenhada — e o rascunho só é limpo depois de o servidor confirmar. Na página de assinatura no
+        celular, sobrevive também a um envio falhado. As fotos do celular para um equipamento ainda não guardado
+        ficam em espera no servidor, e o painel do portátil reabre a mesma sessão depois de actualizar, por isso
+        um erro de validação em "Adicionar equipamento" nunca custa as fotos.
+      </p>
+
+      <h3>Fotos que carregam com dados móveis</h3>
+      <p>
+        Uma foto de 12 megapíxeis tem vários megabytes. Redimensioná-la no celular com
+        <code>createImageBitmap</code> e um canvas — respeitando a orientação EXIF — antes do carregamento
+        transforma-a em algumas centenas de kilobytes, por isso um lote de fotos chega em segundos mesmo com
+        sinal fraco. O servidor continua a validar cada ficheiro como imagem e a impor o limite de dez fotos.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Django 5.2</span><span class="tag">Python</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Bootstrap 5</span><span class="tag">Vanilla JS</span><span class="tag">BarcodeDetector</span>
+        <span class="tag">jsQR</span><span class="tag">qrcode</span><span class="tag">Pillow</span>
+        <span class="tag">Canvas API</span><span class="tag">WhiteNoise</span><span class="tag">Gunicorn</span>
+        <span class="tag">Render</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="neeps-group.html">
+        Seguinte: Neeps Group
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

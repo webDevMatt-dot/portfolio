@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADA — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="O site público e o back office de comunicação de uma igreja nacional em Moçambique: Next.js e Django numa infra-estrutura Docker auto-alojada, com a actualização semanal do Apóstolo importada e traduzida automaticamente, um directório de 1&#8239;508 igrejas, aprovação de media, mural de oração, vagas e uma consola de administração bilingue com dois factores, ligada ao ERP e à aplicação da igreja.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/ada.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/ada.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/ada.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/ada.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/ada.html" hreflang="en" lang="en">EN</a><a href="ada.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Plataforma e infra-estrutura</div>
+      <h1 class="reveal">ADA</h1>
+      <p class="tagline reveal">
+        Não é <strong>só</strong> o site de uma igreja. É a voz pública e o back office de comunicação de uma
+        denominação nacional em Moçambique — a palavra semanal do Apóstolo importada e traduzida, um directório de
+        1&#8239;508 igrejas num mapa, oração, aprovação de media, vagas e uma consola de administração bilingue com dois factores —
+        ligada ao ERP e à aplicação dos membros da igreja, numa infra-estrutura que eu montei e mantenho.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Full-stack e DevOps</dd></div>
+        <div><dt>Frontend</dt><dd>Next.js · React</dd></div>
+        <div><dt>Backend</dt><dd>Django · DRF · PostgreSQL</dd></div>
+        <div><dt>Alojamento</dt><dd>VPS Docker auto-alojado</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Site ao vivo:</span>
+        <a href="https://ada.org.mz/" target="_blank" rel="noopener">ada.org.mz</a>
+        <span>— totalmente bilingue, em português e inglês. Sistemas irmãos: o ERP da igreja e a
+        <a href="my-ada.html">aplicação My ADA</a>.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O desafio</h2>
+      <p>
+        Uma denominação deste tamanho funciona com informação que vive sobretudo na cabeça das pessoas: que
+        assembleias existem em que distrito, quem as dirige, como as contactar, o que acontece este
+        mês, quem se candidatou para servir, quem pediu oração ou ligou para a linha de apoio.
+      </p>
+      <p>
+        A organização precisava de <strong>um só sistema</strong> que os membros e o público pudessem usar, e
+        que os administradores conseguissem de facto gerir — totalmente bilingue, em português e inglês, com ligações e
+        aparelhos que não são fibra óptica nem um portátil novo.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+
+      <h3>Para o público e os membros</h3>
+      <div class="features">
+        <div class="feature">
+          <h4>Directório de congregações</h4>
+          <p>Distritos e assembleias com dirigentes, contactos e coordenadas, pesquisáveis e marcados num mapa interactivo Leaflet, para que qualquer pessoa encontre a congregação mais próxima.</p>
+        </div>
+        <div class="feature">
+          <h4>A Actualização dos Apóstolos</h4>
+          <p>A carta de cada semana é importada do site do ministério de madrugada, traduzida automaticamente para português num primeiro rascunho, revista e publicada — com uma história em destaque, navegação por ano, comentários do site e da aplicação, e crédito à fonte só quando se aplica.</p>
+        </div>
+        <div class="feature">
+          <h4>Contas com OTP</h4>
+          <p>Registo, início de sessão, verificação por código de uso único e recuperação da palavra-passe, feitos para pessoas cujo canal mais fiável é um número de celular.</p>
+        </div>
+        <div class="feature">
+          <h4>Vagas e propostas</h4>
+          <p>Candidaturas a funções, analisadas e encaminhadas pelos administradores até uma proposta formal, tudo acompanhado dentro da plataforma.</p>
+        </div>
+        <div class="feature">
+          <h4>Oração e linha de apoio</h4>
+          <p>Pedidos de oração confidenciais e contactos da linha de apoio encaminhados às pessoas certas, com todo o cuidado que isso exige sobre quem pode ler o quê.</p>
+        </div>
+        <div class="feature">
+          <h4>Negócios, televisão, a aplicação</h4>
+          <p>O directório ACBF de negócios geridos por membros, com um formulário público de inscrição; uma página para assistir à Ezekiel TV; a palavra do dia vinda da aplicação; selos das lojas, um Smart App Banner e uma página /app para que o site encaminhe os membros para a My ADA.</p>
+        </div>
+      </div>
+
+      <h3>A consola de administração</h3>
+      <p>
+        Vinte áreas que cobrem toda a operação: um painel com as filas de cada pessoa por urgência,
+        caixa de entrada e decisões, um editor bilingue de actualizações com um botão de tradução, aprovação de media com
+        arquivo, orações, chat ao vivo com respostas rápidas, linha de apoio, candidatos, o espaço de análise
+        do ACBF, utilizadores e segurança, registo de actividade, estatísticas, documentação da API — e uma secção My ADA que
+        mostra todas as versões da aplicação em uso, contas inactivas e pedidos de reactivação, lidos em directo do
+        ERP. Português e inglês, modo escuro, atalhos de teclado, pesquisa inteligente, notificações no
+        computador. A consola é o verdadeiro produto — o site público é o que ela apresenta.
+      </p>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Uma fila de <em>aprovação</em> de media em vez de publicação directa. Quando colaboradores de muitas
+          assembleias podem carregar conteúdo, a pergunta deixa de ser "podem publicar?" e passa a ser "quem autorizou
+          que isto aparecesse com o nome da denominação?"
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">Site público</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-home.jpg" alt="Página inicial da ADA: destaque 'Avante na Fé' com os botões Aceitar Jesus e Encontrar Igreja, selector de idioma e uma barra de avisos" loading="lazy" width="1890" height="958"></div>
+          <figcaption>A página inicial — em inglês e português, com uma barra de avisos em todo o site.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-locations.jpg" alt="Página Encontrar a sua assembleia com pesquisa e separadores para 1&#8239;505 igrejas locais, 97 distritos e 64 províncias" loading="lazy" width="1238" height="774"></div>
+          <figcaption>O directório: 1&#8239;505 assembleias em 97 distritos e 64 províncias.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">Consola de administração</p>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-updates-admin.jpg" alt="Portal de actualizações na administração: separadores pendentes, agendadas, publicadas e incompletas, com cartões para as semanas da Actualização dos Apóstolos" loading="lazy" width="1500" height="864"></div>
+          <figcaption>Portal de actualizações — semanas importadas à espera de revisão, cada cartão diz o que falta.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-editor.jpg" alt="Editor bilingue de actualizações com inglês e português lado a lado e um botão Traduzir para Português" loading="lazy" width="1500" height="821"></div>
+          <figcaption>O editor bilingue — inglês e português lado a lado, um clique para gerar o rascunho da tradução.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-versions.jpg" alt="Dados das versões da aplicação: celulares registados, na versão mais recente, barras de adopção por versão e um cartão de alerta" loading="lazy" width="1500" height="1000"></div>
+          <figcaption>A My ADA vista do site — todas as versões da aplicação em uso, a adopção e um aviso 'por favor actualize', lidos em directo do ERP.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-media-archive.jpg" alt="Fila de aprovação de media com legenda de atalhos de teclado, cartazes pendentes das filiais e as acções aprovar, alterações e rejeitar" loading="lazy" width="1500" height="863"></div>
+          <figcaption>Aprovação de media — J/K para navegar, A para aprovar, R para rejeitar; os envios antigos arquivam-se sozinhos ao fim de 30 dias.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-admin.jpg" alt="Painel de administração com utilizadores ao vivo, visitas diárias, semanais e mensais, e secções para utilizadores, estatísticas, fornecedores e candidatos" loading="lazy" width="1459" height="912"></div>
+          <figcaption>O início da consola de administração — visitantes ao vivo e todas as áreas da plataforma num relance.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-analytics.jpg" alt="Página de estatísticas com contagem de visitantes e um gráfico de visitas diárias dos últimos 30 dias" loading="lazy" width="1306" height="816"></div>
+          <figcaption>Estatísticas de visitantes integradas na consola — visitas diárias nos últimos 30 dias.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-media.jpg" alt="Fila de aprovação de media com cartazes de eventos enviados pelas filiais, cada um com as acções Aprovar, Alterações e Rejeitar" loading="lazy" width="1296" height="934"></div>
+          <figcaption>Os conteúdos das filiais esperam aprovação antes de aparecerem com o nome da denominação.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/ada-api.jpg" alt="Gestor de API com a lista dos endpoints principais, método, caminho, estado e tempo de resposta, e um botão para correr todas as verificações" loading="lazy" width="1500" height="938"></div>
+          <figcaption>Um monitor de API integrado — cada endpoint verificado a partir da consola.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <p>
+        Quatro contentores num VPS modesto, orquestrados com Docker Compose. A base de dados e o
+        servidor da aplicação nunca ficam expostos à internet; o nginx termina o TLS e tudo o resto
+        comunica pela rede interna.
+      </p>
+      <div class="arch">
+<pre>            Internet
+               │  443 / 80
+               ▼
+        <b>nginx</b>  terminação TLS · volumes estáticos e de media
+               │           ▲
+               │           └── <b>certbot</b>  renovação Let's Encrypt
+       ┌───────┴────────┐
+       ▼                ▼
+  <b>frontend</b>          <b>backend</b>
+  Next.js           Django + DRF
+  :3000 (interno)   gunicorn :8000 (interno)
+       │                │
+       │                ▼
+       │           <b>PostgreSQL 15</b>  ligado só a 127.0.0.1
+       │
+       └── internal-api/proxy   pedidos do lado do servidor, lista de domínios permitidos
+
+  <b>Apps Django</b>  accounts · updates · prayers · helpline · chat · contact
+                 faq · media · media_approval · analytics · activity_logs
+                 history · inbox · alerts · shop · core
+
+  <b>Tarefas</b>  07:20 importar a Actualização dos Apóstolos  ·  07:50 copiar as actualizações para o ERP
+           06:50 resumo da manhã  ·  02:10 limpeza  ·  02:40 cópia de segurança  ·  03:10 teste de reposição</pre>
+      </div>
+
+      <h3>A camada de proxy</h3>
+      <p>
+        O navegador nunca chama a API directamente. Os pedidos vão para rotas de servidor do Next.js, que juntam
+        as credenciais do lado do servidor e os reencaminham — e o proxy valida o destino contra uma lista explícita
+        de domínios permitidos antes de ir buscar o que quer que seja, para que um parâmetro <code class="mono">url</code>
+        forjado não transforme o servidor num relay aberto. É essa mesma camada que permite à plataforma
+        ir buscar dados ao sistema financeiro separado da denominação sem nunca pôr o token dele num
+        navegador.
+      </p>
+
+      <h3>Três sistemas, uma chave cada</h3>
+      <p>
+        O site comunica com o ERP através de uma chave de serviço restrita, que não expira e que faz exactamente
+        quatro coisas — ler a adopção da aplicação, listar contas inactivas, decidir reactivações e enviar
+        actualizações — e mais nada. O ERP anuncia cada nova Actualização dos Apóstolos na aplicação com uma
+        só notificação push; os comentários feitos na aplicação voltam ao site, na mesma história. Ninguém
+        inicia sessão duas vezes, e nenhuma chave faz mais do que a sua função.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Uma infra-estrutura a sério num servidor pequeno</h3>
+      <p>
+        Os dois contentores da aplicação têm limites explícitos de CPU e memória — meio núcleo cada, 512MB para o
+        Django, 1GB para o Next.js — e o servidor precisou de um ficheiro de swap antes de o Next.js sequer
+        conseguir compilar nele. Fazer deploy num VPS limitado é um exercício de saber exactamente quanto custa cada
+        processo, algo que uma plataforma gerida deixa que nunca se aprenda.
+      </p>
+
+      <h3>Certificados que se renovam sozinhos</h3>
+      <p>
+        O Certbot corre ao lado do nginx e partilha os volumes do desafio e dos certificados, por isso o TLS renova-se
+        sem ninguém ter de se lembrar. Numa infra-estrutura auto-alojada, um certificado expirado significa o site
+        totalmente em baixo, e isso acontece no dia em que ninguém está a ver.
+      </p>
+
+      <h3>Um deploy rápido e de confiança</h3>
+      <p>
+        Um único caminho em script: commit, push, pull no servidor, reconstruir os contentores afectados, correr
+        as migrações, recolher os ficheiros estáticos, reiniciar. Ter isto em script é o que torna seguro corrigir algo às 23h, porque o
+        passo arriscado nunca é o código — é a sequência de comandos meio esquecida.
+      </p>
+
+      <h3>Tradução que sabe quando parar</h3>
+      <p>
+        A carta semanal tem vários milhares de palavras, e os planos gratuitos de tradução limitam
+        muito. O importador controla o ritmo por minuto, recua e retoma, divide as histórias longas entre
+        parágrafos em vez de a meio de uma frase e — quando a quota mensal do Azure acaba —
+        di-lo no próprio botão Traduzir em vez de falhar em silêncio. O texto traduzido dá crédito à
+        máquina; o texto importado dá crédito à fonte; o texto original não dá crédito a nenhum dos dois.
+      </p>
+
+      <h3>Encontrar o que estava avariado</h3>
+      <p>
+        Uma nova revisão do site ao vivo em Outubro encontrou um início de sessão sem limite de tentativas, um relay de API
+        que reencaminhava qualquer caminho com um token privilegiado anexado, e um executor de testes que saltava
+        em silêncio um quarto dos testes. Os três foram corrigidos na mesma semana, com testes que detectariam
+        o seu regresso, antes de qualquer trabalho novo ser lançado por cima.
+      </p>
+
+      <h3>Bilingue, não traduzido</h3>
+      <p>
+        A plataforma funciona totalmente em português e inglês — mais de mil textos traduzidos
+        por trás de um selector de idioma, tanto no site público como na consola de administração.
+      </p>
+      <p>
+        Acrescentar uma segunda língua depois é onde a maioria dos projectos falha: os textos acabam
+        escritos directamente nos componentes, e a metade que ninguém traduziu é sempre a metade que os administradores
+        usam todos os dias. Construir a camada de tradução desde o início tornou a mudança total, e não
+        apenas cosmética — o que importa para uma denominação cujo alcance vai do Moçambique lusófono
+        aos parceiros de língua inglesa no estrangeiro.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Radix UI</span><span class="tag">Leaflet</span>
+        <span class="tag">Recharts</span><span class="tag">Django</span><span class="tag">DRF</span>
+        <span class="tag">Python</span><span class="tag">PostgreSQL 15</span><span class="tag">gunicorn</span>
+        <span class="tag">Docker Compose</span><span class="tag">nginx</span><span class="tag">Certbot</span>
+        <span class="tag">AWS S3</span><span class="tag">Azure Translator</span><span class="tag">TOTP 2FA</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="dookie-deluxe.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Dookie Deluxe
+      </a>
+      <a href="my-ada.html">
+        Seguinte: aplicação My ADA
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

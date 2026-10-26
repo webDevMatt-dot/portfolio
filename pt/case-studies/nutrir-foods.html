@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrir Foods — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Comércio electrónico para uma marca de alimentos naturais e saudáveis: uma loja em Next.js sobre o Shopify, com um pipeline de produtos automatizado que trata do catálogo, dos metafields e do SEO no momento da importação.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/nutrir-foods.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/nutrir-foods.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/nutrir-foods.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/nutrir-foods.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="webDevMatt, página inicial"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/nutrir-foods.html" hreflang="en" lang="en">EN</a><a href="nutrir-foods.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Comércio electrónico</div>
+      <h1 class="reveal">Nutrir Foods</h1>
+      <p class="tagline reveal">
+        Comércio electrónico para uma marca de alimentos naturais e saudáveis — uma loja personalizada em Next.js assente
+        no backend de comércio do Shopify, com o catálogo de produtos criado e mantido por um pipeline automatizado em vez
+        de à mão.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Full-stack e dados</dd></div>
+        <div><dt>Loja</dt><dd>Next.js · Tailwind</dd></div>
+        <div><dt>Comércio</dt><dd>Shopify</dd></div>
+        <div><dt>Pipeline</dt><dd>Python</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Produto ao vivo:</span>
+        <a href="https://www.nutrirfoods.com/" target="_blank" rel="noopener">nutrirfoods.com</a>
+        <span>— a loja ao vivo muda com o catálogo da marca; esta página documenta o trabalho feito.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O pedido</h2>
+      <p>
+        A Nutrir vende suplementos e produtos de bem-estar em que cada artigo precisa de um texto explicativo a sério —
+        o que faz, o que contém, para quem é. Um tema padrão do Shopify trata bem da transacção,
+        mas reduz esse conteúdo a uma página de produto genérica.
+      </p>
+      <p>
+        A marca precisava de uma loja cuja apresentação controlasse, sem abdicar do checkout, do inventário
+        e da gestão de encomendas do Shopify — as partes que não se quer reconstruir.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Loja personalizada</h4>
+          <p>Front end em Next.js com o layout e a apresentação de produtos próprios da marca, mostrando os textos ricos dos produtos como deve ser em vez de os espremer num tema.</p>
+        </div>
+        <div class="feature">
+          <h4>Estrutura do catálogo</h4>
+          <p>Produtos organizados por categoria e tipo, com etiquetas e opções de variantes, para que as colecções e os filtros aguentem o crescimento da gama.</p>
+        </div>
+        <div class="feature">
+          <h4>Pipeline de dados de produtos</h4>
+          <p>Um script em Python que gera toda a importação para o Shopify — títulos, corpos em HTML, categorias, etiquetas, variantes, metafields, título e descrição de SEO — a partir de uma única lista de origem.</p>
+        </div>
+        <div class="feature">
+          <h4>SEO no momento da importação</h4>
+          <p>Metadados de pesquisa gerados junto com cada produto em vez de preenchidos depois, para que nada seja publicado com a descrição de SEO em branco.</p>
+        </div>
+        <div class="feature">
+          <h4>Checkout e pagamentos</h4>
+          <p>O checkout e o fluxo de pagamento do Shopify mantidos intactos por trás do front end personalizado — sem reinventar um caminho de pagamento que já funciona.</p>
+        </div>
+        <div class="feature">
+          <h4>Encomendas e inventário</h4>
+          <p>A gestão de encomendas e de stock fica no painel de administração do Shopify, onde a equipa do cliente já sabe trabalhar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>Lista de origem</b>  (produtos, textos, categorias)
+        │
+        │  generate_products.py
+        ▼
+  <b>CSV de importação do Shopify</b>
+     handle · title · body HTML · vendor
+     category · type · tags · variants
+     metafields · título e descrição de SEO
+        │
+        ▼
+  <b>Shopify</b>  catálogo · inventário · checkout · encomendas
+        │
+        │  Dados da loja
+        ▼
+  <b>Loja em Next.js</b>  layout da marca · páginas de produto
+                       colecções · passagem do carrinho</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Gerar o catálogo em vez de o introduzir. Uma gama deste tamanho introduzida à mão no painel do
+          Shopify significa categorias incoerentes, metafields em falta e campos de SEO em branco ao fim de um
+          mês. Automatizar a importação torna o catálogo reproduzível: corrige-se o gerador, volta-se a importar
+          e todos os produtos ficam corrigidos de uma vez.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Dividir as responsabilidades com clareza</h3>
+      <p>
+        A regra era simples: tudo o que é comercial — dinheiro, stock, encomendas — fica com o Shopify. Tudo
+        o que é apresentação pertence à loja. Esbater essa linha é como os projectos de comércio headless
+        se transformam em problemas de manutenção.
+      </p>
+
+      <h3>Textos ricos de produtos num CSV</h3>
+      <p>
+        Os corpos dos produtos são HTML formatado com secções estruturadas. Fazê-los passar por uma importação CSV
+        sem estragar as aspas nem perder marcação obrigou o gerador a tratar do escape em vez de
+        confiar em folhas de cálculo editadas à mão.
+      </p>
+
+      <h3>Alegações de saúde e disciplina nos textos</h3>
+      <p>
+        Os textos de suplementos têm limites reais sobre o que se pode alegar. Manter as descrições dos produtos numa
+        única fonte gerada permitiu rever e ajustar a redacção de toda a gama
+        de forma coerente, em vez de andar atrás de páginas de produto individuais.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Shopify</span>
+        <span class="tag">Infra-estrutura de dados do Shopify</span><span class="tag">Python</span>
+        <span class="tag">APIs de pagamento</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Capturas de ecrã</h2>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/nutrir-home.jpg" alt="Página inicial da loja Nutrir" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Início da loja — layout centrado na marca, assente no Shopify</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/nutrir-collection.jpg" alt="Grelha Featured Formulas com etiquetas de categoria" loading="lazy" width="1600" height="876"></div>
+          <figcaption>Grelha da colecção — produtos apresentados por categoria de saúde</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/nutrir-cart.jpg" alt="Gaveta lateral do carrinho" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Gaveta do carrinho — artigos e quantidades sem sair da página</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/nutrir-checkout.jpg" alt="Checkout do Shopify" loading="lazy" width="1600" height="873"></div>
+          <figcaption>Checkout — entregue ao Shopify, onde o dinheiro deve ficar</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="neeps-group.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Neeps Group
+      </a>
+      <a href="../index.html#work">
+        Todos os trabalhos
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

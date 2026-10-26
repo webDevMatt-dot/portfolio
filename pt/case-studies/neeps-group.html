@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neeps Group — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Site público e um CRM à medida com um conjunto de ferramentas internas de operações: leads, negócios, caixa de entrada, RH, geração de documentos e análises em três aplicações Next.js.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/neeps-group.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/neeps-group.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/neeps-group.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/neeps-group.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=5">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Início webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/neeps-group.html" hreflang="en" lang="en">EN</a><a href="neeps-group.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Plataforma empresarial</div>
+      <h1 class="reveal">Neeps Group</h1>
+      <p class="tagline reveal">
+        Não é um site de apresentação. É uma presença pública na web ligada a um CRM à medida e a um
+        conjunto de ferramentas internas de operações — leads, negócios, caixa de entrada, RH e geração
+        de documentos — a correr como três aplicações Next.js coordenadas sobre uma única base de dados Postgres.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Full-stack e infra-estrutura</dd></div>
+        <div><dt>Aplicações</dt><dd>Três, uma base de dados</dd></div>
+        <div><dt>Framework</dt><dd>Next.js 16 · React 19</dd></div>
+        <div><dt>Dados</dt><dd>PostgreSQL · Prisma</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Produto ao vivo:</span>
+        <a href="https://neepsconsulting.com/" target="_blank" rel="noopener">neepsconsulting.com</a>
+        <span>— apenas o site público; o sistema de operações fica protegido por autenticação.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O pedido</h2>
+      <p>
+        A metade visível deste projecto é um site de marketing: serviços, estudos de caso, carreiras,
+        equipa, blog. A metade que deu trabalho é o que fica por trás do início de sessão.
+      </p>
+      <p>
+        Os pedidos chegavam por um formulário de contacto e ficavam na caixa de correio de alguém. Não havia
+        pipeline, nenhum registo do que tinha sido orçamentado e nenhuma ligação entre um lead e o futuro cliente.
+        A administração interna — pedidos de férias, documentos dos funcionários, registos da equipa — funcionava
+        em papel e por e-mail.
+      </p>
+      <p>
+        Por isso o trabalho tornou-se <strong>um só sistema</strong>: captar o lead no site público,
+        trabalhá-lo num CRM e tratar a papelada interna da empresa no mesmo lugar.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+
+      <h3>Site público</h3>
+      <p>
+        Serviços, Sobre, Equipa, Carreiras, Blog, Estudos de caso e uma secção especializada em interiores,
+        com o formulário de contacto a gravar directamente no CRM em vez de enviar um e-mail para o vazio.
+      </p>
+
+      <h3>CRM e consola de operações</h3>
+      <div class="features">
+        <div class="feature">
+          <h4>Leads e contactos</h4>
+          <p>Cada pedido fica guardado como um registo estruturado, sem duplicados face aos contactos existentes, com a origem e o estado acompanhados.</p>
+        </div>
+        <div class="feature">
+          <h4>Negócios e clientes</h4>
+          <p>Os leads avançam num pipeline até se tornarem negócios e, quando ganhos, registos de clientes — assim o histórico não se perde na passagem.</p>
+        </div>
+        <div class="feature">
+          <h4>Caixa de entrada e respostas</h4>
+          <p>A correspondência em conversas é tratada dentro da consola, com envio transaccional para que as respostas saiam da empresa e não de uma conta pessoal.</p>
+        </div>
+        <div class="feature">
+          <h4>Equipa e férias</h4>
+          <p>Registos dos funcionários e um fluxo de pedido e aprovação de férias, que substitui o formulário enviado por e-mail.</p>
+        </div>
+        <div class="feature">
+          <h4>Geração de documentos</h4>
+          <p>Documentos e formulários internos gerados em PDF no servidor, para que um formulário de férias ou um documento de cliente seja gerado em vez de preenchido à mão.</p>
+        </div>
+        <div class="feature">
+          <h4>Vales e análises</h4>
+          <p>Emissão de vales com codificação em código QR e uma vista de análises sobre o pipeline e o volume de pedidos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <p>
+        Três aplicações Next.js separadas — o site principal do grupo, o site da divisão de TI e o site
+        da divisão de contabilidade — cada uma com o seu próprio deploy, a partilhar uma base de dados
+        Postgres através de um esquema Prisma comum.
+      </p>
+      <div class="arch">
+<pre>  <b>neeps_main</b>  :3000   site público + CRM + consola de operações
+  <b>neeps_IT</b>    :3001   site da divisão de TI
+  <b>neeps_accounting</b> :3002  site da divisão de contabilidade
+        │
+        │  Prisma Client
+        ▼
+  <b>PostgreSQL</b>   leads · contactos · negócios · clientes
+                 equipa · férias · documentos · vales
+        │
+        ▼
+  <b>Serviços</b>  NextAuth (sessões e funções)
+            Resend (e-mail transaccional)
+            react-pdf (documentos no servidor)
+            qrcode (dados dos vales)</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          Três aplicações em vez de uma, porque as divisões têm marca e lançamentos independentes — mas uma
+          só base de dados, porque um lead que chega pelo site de TI continua a ser um lead do grupo.
+          Um único comando de desenvolvimento arranca as três em conjunto, para que o trabalho local nunca fique dessincronizado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes difíceis</h2>
+
+      <h3>Autenticação com funções reais</h3>
+      <p>
+        Acesso de funcionário, de administrador e ao nível da divisão na mesma consola, com NextAuth e um
+        adaptador Prisma, e um middleware a proteger as rotas de administração na edge em vez de página a página.
+      </p>
+
+      <h3>Documentos que têm de estar certos</h3>
+      <p>
+        Os formulários de férias e os documentos internos são gerados em PDF no servidor. Gerar o PDF no
+        servidor mantém o resultado idêntico seja quem for que o abra — sem variações da janela de impressão
+        do browser num documento que vai para o processo de um funcionário.
+      </p>
+
+      <h3>E-mail que não cai no spam</h3>
+      <p>
+        Envio transaccional através de um fornecedor dedicado com a autenticação de domínio bem configurada,
+        porque um CRM cujas respostas são filtradas é pior do que não ter CRM.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">TypeScript</span>
+        <span class="tag">Tailwind CSS</span><span class="tag">Framer Motion</span>
+        <span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">NextAuth</span>
+        <span class="tag">react-pdf</span><span class="tag">Resend</span><span class="tag">Hostinger</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <div class="shots">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-group-home.jpg" alt="Página inicial do Neeps Group" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Site do grupo — a página principal que encaminha para cada divisão</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-accounting.jpg" alt="Site da divisão Neeps Accounting" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Divisão de contabilidade — site próprio, ciclo de lançamentos próprio</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-it.jpg" alt="Site da divisão Neeps IT Solutions" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Divisão IT Solutions — terceira aplicação, o mesmo pipeline de leads por baixo</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-dashboard.jpg" alt="Painel de operações Command Center" loading="lazy" width="1600" height="873"></div>
+          <figcaption>Command Center — valor do pipeline e volume de leads por divisão</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-leave.jpg" alt="Pedidos de férias e fluxo de aprovação" loading="lazy" width="1600" height="875"></div>
+          <figcaption>Pedidos de férias — números de referência e uma cadeia de aprovação gestor/RH</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/neeps-analytics.jpg" alt="Análise de desempenho com origens dos leads" loading="lazy" width="1600" height="874"></div>
+          <figcaption>Análise de desempenho — conversão, origens dos leads e acções pendentes</figcaption>
+        </figure>
+      </div>
+      <p class="redaction-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        Os nomes dos funcionários estão desfocados nestas capturas. Os ecrãs mostram dados reais de operação,
+        por isso os dados pessoais foram ocultados em vez de encenados.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="female-founders.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Female Founders Initiative
+      </a>
+      <a href="nutrir-foods.html">
+        Seguinte: Nutrir Foods
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>
