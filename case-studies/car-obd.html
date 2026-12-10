@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car OBD — Case Study | Matthew Gift Luis</title>
+<meta name="description" content="Car diagnostics on iPhone, iPad, Mac, Windows and Chrome for an ELM327 adapter: a plain-English car check, live data, fault codes from every module, and changes only behind a full backup.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/case-studies/car-obd.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/car-obd.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/car-obd.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/car-obd.html">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/case.css?v=6">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="webDevMatt home"><img src="../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      All work
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Language / Idioma"><a href="car-obd.html" aria-current="true" hreflang="en">EN</a><a href="../pt/case-studies/car-obd.html" hreflang="pt-MZ" lang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Case study · Car diagnostics · iPhone, iPad, desktop &amp; web</div>
+      <h1 class="reveal">Car OBD</h1>
+      <p class="tagline reveal">
+        Plug a cheap adapter into the car's OBD port and get a straight answer: is the car fine, and if
+        not, what needs attention. Live gauges, fault codes from every module, readiness, battery and
+        mileage checks, with anything that changes the car locked behind a full backup.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Role</dt><dd>Product, design &amp; full-stack</dd></div>
+        <div><dt>Apps</dt><dd>iPhone · iPad · Mac · Windows · Chrome</dd></div>
+        <div><dt>Hardware</dt><dd>ELM327 adapters (USB, Bluetooth, Wi-Fi)</dd></div>
+        <div><dt>Built with</dt><dd>TypeScript · Capacitor · Electron · Supabase</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Live:</span>
+        <a href="https://apps.apple.com/za/app/car-obd/id6845018509" target="_blank" rel="noopener">App Store</a>
+        <span>·</span>
+        <a href="https://godji-car-obd.netlify.app/" target="_blank" rel="noopener">web app</a>
+        <span>· a Godji Tech product. Screens below use the built-in demo car.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>The problem</h2>
+      <p>
+        Every car since the early 2000s has an OBD port that will tell you almost everything about it.
+        The cheap apps that read it stop at engine codes and a few gauges. The dealer tools that go
+        further cost a fortune, assume you're a mechanic, and will happily let you change things you
+        can't undo.
+      </p>
+      <p>
+        The brief started with two real cars, a 2012 Ford Ranger T6 and a 2010 Renault Mégane with the
+        1.6 K4M engine, and a Vgate vLinker FS cable. The goal was
+        <strong>everything the port allows, explained in plain English, and impossible to break the car with</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>What I built</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Check my car</h4>
+          <p>The first screen when a car connects. One read-only pass over the battery, engine codes, readiness, every module's codes and the mileage each module remembers, turned into a green, amber or red verdict with a card per finding. Each check is saved, so the next one shows what's new or gone.</p>
+        </div>
+        <div class="feature">
+          <h4>Live data and trips</h4>
+          <p>Around 100 standard sensors as gauges and graphs, recorded to CSV. A trip computer with fuel cost, and 0–100 and 80–120 timers.</p>
+        </div>
+        <div class="feature">
+          <h4>Every module, not just the engine</h4>
+          <p>Scans the engine, gearbox, ABS, airbags, body, audio and climate modules for part numbers, software versions and fault codes, switching the Ranger's cable between its two CAN buses by itself. Each code comes with what it means and a "How to fix" link.</p>
+        </div>
+        <div class="feature">
+          <h4>Deeper checks</h4>
+          <p>Emissions self-test results (misfires per cylinder and more), readiness monitors, a battery and charging test, an odometer check across modules, and a listen-only CAN bus monitor.</p>
+        </div>
+        <div class="feature">
+          <h4>Changes, done carefully</h4>
+          <p>Clearing codes, output tests, service routines and setting changes all run through one gate: a warning, a condition check, your confirm, a fresh backup of the module, then exactly one request. Writes are read back and can be undone with one click.</p>
+        </div>
+        <div class="feature">
+          <h4>Your garage</h4>
+          <p>A profile with a card per car: photo, nickname, mileage, last check and next service due, plus a service logbook that works without the car. Sign in to sync it across devices; it all works offline too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Screens</h2>
+      <p class="shots-sub">On the iPhone</p>
+      <div class="shots phone">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-check.jpg" alt="Check my car: 2 things need attention, 1 to watch, with an engine fault card for P0401" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Check my car: one verdict, then a card per finding.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-dashboard.jpg" alt="Dashboard with engine speed, road speed, coolant and fuel gauges, and ECU voltage, load and temperatures" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Live gauges, with Record CSV.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-codes.jpg" alt="Engine fault codes: stored, pending and permanent counts, with P0401 EGR flow too low" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Engine codes: stored, pending and permanent, in plain words.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-modules.jpg" alt="All modules: 7 of 13 found, 2 with fault codes, engine module part numbers" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Every module's part numbers and codes, across both CAN buses.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-more.jpg" alt="Menu grouped into Start, Drive, Diagnose, Expert and Help" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Everything else, grouped from everyday to expert.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">On the iPad</p>
+      <div class="shots tablet">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../assets/shots/car-obd-ipad-check.jpg" alt="Check my car on iPad" loading="lazy" width="825" height="1100"></div>
+          <figcaption>The same check on a bigger screen.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Architecture</h2>
+      <div class="arch">
+<pre>  <b>One TypeScript core</b>   src/core · shared by every app and a terminal tool
+    ├── elm · uds              ELM327 setup, OBD modes, UDS / KWP requests
+    ├── session                every request passes Car.check (the safety guard)
+    ├── actions                runAction: check → confirm → backup → one request
+    ├── health                 "Check my car" rules, unit-tested
+    └── sim                    a simulated Ranger and Mégane for demos and tests
+
+  <b>Ways in</b>
+    ├── Chrome                 Web Serial straight to the USB cable
+    ├── Mac &amp; Windows          Electron, USB serial, shares the cable with a phone
+    ├── iPhone &amp; iPad           Capacitor: Bluetooth, Wi-Fi or through the computer
+    └── Android                Capacitor: USB-C, Bluetooth or Wi-Fi
+
+  <b>Behind it</b>
+    ├── Supabase               sign-in, saved checks, garage and backups (RLS)
+    └── Netlify                web app + signed over-the-air updates</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Design decision</span>
+        <p>
+          The safety rules live in one place, below the UI. Reading is always allowed. Anything that
+          changes the car goes through one function that refuses to run without a saved backup, and a
+          list of requests (flashing, security access, memory writes, VIN and odometer IDs) is never
+          sent at all. No screen, script or imported command can get around it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>The harder parts</h2>
+
+      <h3>Two cars, two dialects</h3>
+      <p>
+        The standard OBD modes are the same everywhere, but anything deeper is manufacturer-specific and
+        mostly unpublished. Ford uses UDS over two CAN buses, Renault its own 21xx identifiers. Profiles
+        per car pick the right protocol and module addresses from the VIN, and a learn mode scans ID
+        ranges at the car to find what each module answers to.
+      </p>
+
+      <h3>An iPhone and a USB cable</h3>
+      <p>
+        iPhones can't talk to a USB serial cable. The desktop app owns the cable and shares it with the
+        phone: over Wi-Fi with a QR code, or over the phone's own charging cable through Apple's USB link,
+        with no network at all. The phone reconnects by itself next time.
+      </p>
+
+      <h3>Plain English on top of hex</h3>
+      <p>
+        A module answering <code>59 02 FF 04 01 00 08</code> means nothing to most people. Check my car
+        turns codes, readiness, battery voltage and mileage from every module into a short verdict and
+        a card per finding, and remembers the last check so you can see what changed.
+      </p>
+
+      <h3>Shipping fixes without a store review</h3>
+      <p>
+        The phone apps take signed over-the-air updates: a checksum-checked bundle, verified against a
+        key built into the app, applied only at start-up before anything connects, and rolled back if it
+        fails to load.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Stack</h2>
+      <div class="tags">
+        <span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Capacitor</span>
+        <span class="tag">Electron</span><span class="tag">Web Serial</span><span class="tag">Bluetooth LE</span>
+        <span class="tag">ELM327</span><span class="tag">OBD-II</span><span class="tag">UDS</span>
+        <span class="tag">CAN bus</span><span class="tag">Supabase</span><span class="tag">Row-level security</span>
+        <span class="tag">Netlify</span><span class="tag">OTA updates</span><span class="tag">iOS</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        All work
+      </a>
+      <a href="neeps-group.html">
+        Next: Neeps Group
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Back to portfolio</a></span>
+  </div>
+</footer>
+
+<script src="../assets/case.js?v=3"></script>
+<script src="../assets/pf.js?v=2" data-root="../" defer></script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car OBD — Estudo de caso | Matthew Gift Luis</title>
+<meta name="description" content="Diagnóstico automóvel no iPhone, iPad, Mac, Windows e Chrome com um adaptador ELM327: uma verificação do carro em linguagem simples, dados ao vivo, códigos de avaria de todos os módulos e alterações apenas com cópia de segurança completa.">
+<link rel="canonical" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/car-obd.html">
+<link rel="alternate" hreflang="en" href="https://webdevmatt-dot.github.io/portfolio/case-studies/car-obd.html">
+<link rel="alternate" hreflang="pt-MZ" href="https://webdevmatt-dot.github.io/portfolio/pt/case-studies/car-obd.html">
+<link rel="alternate" hreflang="x-default" href="https://webdevmatt-dot.github.io/portfolio/case-studies/car-obd.html">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/brand/apple-touch-icon.png">
+<meta property="og:image" content="https://webdevmatt-dot.github.io/portfolio/assets/brand/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08090c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+
+<header id="hdr">
+  <nav>
+    <div class="nav-left">
+      <a href="../index.html" class="home-mark" aria-label="Página inicial de webDevMatt"><img src="../../assets/brand/wdm-mark.png" alt="WDM" width="245" height="96"></a>
+      <a href="../index.html#work" class="back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      Todos os trabalhos
+    </a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" aria-label="Idioma / Language"><a href="../../case-studies/car-obd.html" hreflang="en" lang="en">EN</a><a href="car-obd.html" aria-current="true" hreflang="pt-MZ">PT</a></div>
+      <a href="../index.html#contact" class="nav-cta">Entrar em contacto</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="cs-hero">
+    <div class="wrap">
+      <div class="eyebrow reveal">Estudo de caso · Diagnóstico automóvel · iPhone, iPad, computador e web</div>
+      <h1 class="reveal">Car OBD</h1>
+      <p class="tagline reveal">
+        Ligue um adaptador barato à porta OBD do carro e obtenha uma resposta clara: o carro está bem e,
+        se não estiver, o que precisa de atenção. Indicadores ao vivo, códigos de avaria de todos os
+        módulos, prontidão, bateria e quilometragem, e tudo o que altera o carro protegido por uma cópia
+        de segurança completa.
+      </p>
+
+      <dl class="meta reveal">
+        <div><dt>Função</dt><dd>Produto, design e full-stack</dd></div>
+        <div><dt>Aplicações</dt><dd>iPhone · iPad · Mac · Windows · Chrome</dd></div>
+        <div><dt>Hardware</dt><dd>Adaptadores ELM327 (USB, Bluetooth, Wi-Fi)</dd></div>
+        <div><dt>Tecnologia</dt><dd>TypeScript · Capacitor · Electron · Supabase</dd></div>
+      </dl>
+      <p class="live-note reveal">
+        <span>Disponível:</span>
+        <a href="https://apps.apple.com/za/app/car-obd/id6845018509" target="_blank" rel="noopener">App Store</a>
+        <span>·</span>
+        <a href="https://godji-car-obd.netlify.app/" target="_blank" rel="noopener">aplicação web</a>
+        <span>— um produto da Godji Tech. Os ecrãs abaixo usam o carro de demonstração.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O problema</h2>
+      <p>
+        Todos os carros desde o início dos anos 2000 têm uma porta OBD que revela quase tudo sobre eles.
+        As aplicações baratas que a leem ficam pelos códigos do motor e alguns indicadores. As
+        ferramentas de concessionário que vão mais longe custam uma fortuna, partem do princípio de que
+        o utilizador é mecânico e deixam alterar coisas que não se podem desfazer.
+      </p>
+      <p>
+        O ponto de partida foram dois carros reais, uma Ford Ranger T6 de 2012 e um Renault Mégane de
+        2010 com o motor 1.6 K4M, e um cabo Vgate vLinker FS. O objectivo era
+        <strong>tudo o que a porta permite, explicado em linguagem simples, e sem forma de estragar o carro</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>O que construí</h2>
+      <div class="features">
+        <div class="feature">
+          <h4>Verificar o carro</h4>
+          <p>O primeiro ecrã quando um carro se liga. Uma única leitura da bateria, dos códigos do motor, da prontidão, dos códigos de cada módulo e da quilometragem que cada módulo guarda, transformada num veredicto verde, âmbar ou vermelho com um cartão por resultado. Cada verificação fica guardada, para que a seguinte mostre o que é novo ou desapareceu.</p>
+        </div>
+        <div class="feature">
+          <h4>Dados ao vivo e viagens</h4>
+          <p>Cerca de 100 sensores padrão em indicadores e gráficos, gravados em CSV. Um computador de bordo com o custo do combustível e cronómetros de 0–100 e 80–120.</p>
+        </div>
+        <div class="feature">
+          <h4>Todos os módulos, não só o motor</h4>
+          <p>Analisa os módulos do motor, caixa de velocidades, ABS, airbags, carroçaria, áudio e climatização à procura de números de peça, versões de software e códigos de avaria, alternando sozinho o cabo da Ranger entre os seus dois barramentos CAN. Cada código vem com o seu significado e uma ligação "Como reparar".</p>
+        </div>
+        <div class="feature">
+          <h4>Verificações mais profundas</h4>
+          <p>Resultados dos autotestes de emissões (falhas de ignição por cilindro e mais), monitores de prontidão, um teste de bateria e carga, uma verificação do conta-quilómetros entre módulos e um monitor do barramento CAN só de escuta.</p>
+        </div>
+        <div class="feature">
+          <h4>Alterações, com cuidado</h4>
+          <p>Apagar códigos, testes de saída, rotinas de serviço e alterações de definições passam todos pela mesma porta: um aviso, uma verificação das condições, a sua confirmação, uma cópia de segurança nova do módulo e, por fim, um único pedido. As escritas são lidas de volta e podem ser desfeitas com um clique.</p>
+        </div>
+        <div class="feature">
+          <h4>A sua garagem</h4>
+          <p>Um perfil com um cartão por carro: fotografia, alcunha, quilometragem, última verificação e próxima revisão, e um livro de revisões que funciona sem o carro. Inicie sessão para sincronizar entre dispositivos; tudo funciona também sem internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Ecrãs</h2>
+      <p class="shots-sub">No iPhone</p>
+      <div class="shots phone">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-check.jpg" alt="Verificar o carro: 2 coisas precisam de atenção, 1 a vigiar, com um cartão de avaria do motor P0401" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Verificar o carro: um veredicto e um cartão por resultado.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-dashboard.jpg" alt="Painel com indicadores de rotação, velocidade, líquido de arrefecimento e combustível, e tensão, carga e temperaturas" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Indicadores ao vivo, com gravação em CSV.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-codes.jpg" alt="Códigos de avaria do motor: guardados, pendentes e permanentes, com P0401 fluxo EGR insuficiente" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Códigos do motor: guardados, pendentes e permanentes, em palavras simples.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-modules.jpg" alt="Todos os módulos: 7 de 13 encontrados, 2 com códigos de avaria, números de peça do módulo do motor" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Números de peça e códigos de cada módulo, nos dois barramentos CAN.</figcaption>
+        </figure>
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-more.jpg" alt="Menu agrupado em Início, Condução, Diagnóstico, Avançado e Ajuda" loading="lazy" width="460" height="1000"></div>
+          <figcaption>Tudo o resto, agrupado do uso diário ao modo avançado.</figcaption>
+        </figure>
+      </div>
+
+      <p class="shots-sub">No iPad</p>
+      <div class="shots tablet">
+        <figure class="shot-item">
+          <div class="shot filled"><img src="../../assets/shots/car-obd-ipad-check.jpg" alt="Verificar o carro no iPad" loading="lazy" width="825" height="1100"></div>
+          <figcaption>A mesma verificação num ecrã maior.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Arquitectura</h2>
+      <div class="arch">
+<pre>  <b>One TypeScript core</b>   src/core · shared by every app and a terminal tool
+    ├── elm · uds              ELM327 setup, OBD modes, UDS / KWP requests
+    ├── session                every request passes Car.check (the safety guard)
+    ├── actions                runAction: check → confirm → backup → one request
+    ├── health                 "Check my car" rules, unit-tested
+    └── sim                    a simulated Ranger and Mégane for demos and tests
+
+  <b>Ways in</b>
+    ├── Chrome                 Web Serial straight to the USB cable
+    ├── Mac &amp; Windows          Electron, USB serial, shares the cable with a phone
+    ├── iPhone &amp; iPad           Capacitor: Bluetooth, Wi-Fi or through the computer
+    └── Android                Capacitor: USB-C, Bluetooth or Wi-Fi
+
+  <b>Behind it</b>
+    ├── Supabase               sign-in, saved checks, garage and backups (RLS)
+    └── Netlify                web app + signed over-the-air updates</pre>
+      </div>
+      <div class="callout">
+        <span class="k">Decisão de design</span>
+        <p>
+          As regras de segurança vivem num só lugar, abaixo da interface. Ler é sempre permitido. Tudo o
+          que altera o carro passa por uma função que se recusa a correr sem uma cópia de segurança
+          guardada, e uma lista de pedidos (reprogramação, acesso de segurança, escrita em memória, VIN e
+          conta-quilómetros) nunca é enviada. Nenhum ecrã, script ou comando importado a contorna.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>As partes mais difíceis</h2>
+
+      <h3>Dois carros, dois dialectos</h3>
+      <p>
+        Os modos OBD padrão são iguais em todo o lado, mas tudo o que vai mais fundo depende do
+        fabricante e quase nunca é publicado. A Ford usa UDS em dois barramentos CAN, a Renault os seus
+        próprios identificadores 21xx. Perfis por carro escolhem o protocolo e os endereços certos a
+        partir do VIN, e um modo de aprendizagem percorre gamas de identificadores no carro para
+        descobrir a que responde cada módulo.
+      </p>
+
+      <h3>Um iPhone e um cabo USB</h3>
+      <p>
+        O iPhone não comunica com um cabo série USB. A aplicação de computador fica com o cabo e
+        partilha-o com o celular: por Wi-Fi com um código QR, ou pelo próprio cabo de carregamento
+        através da ligação USB da Apple, sem rede nenhuma. Da vez seguinte o celular volta a ligar-se
+        sozinho.
+      </p>
+
+      <h3>Linguagem simples por cima do hexadecimal</h3>
+      <p>
+        Um módulo que responde <code>59 02 FF 04 01 00 08</code> não diz nada à maioria das pessoas.
+        Verificar o carro transforma códigos, prontidão, tensão da bateria e quilometragem de cada
+        módulo num veredicto curto e num cartão por resultado, e lembra-se da última verificação para
+        mostrar o que mudou.
+      </p>
+
+      <h3>Correcções sem esperar pela loja</h3>
+      <p>
+        As aplicações para celular recebem actualizações assinadas pela internet: um pacote com soma de
+        verificação, validado contra uma chave incluída na aplicação, aplicado apenas no arranque antes
+        de qualquer ligação, e revertido se não carregar.
+      </p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Tecnologias</h2>
+      <div class="tags">
+        <span class="tag">TypeScript</span><span class="tag">Vite</span><span class="tag">Capacitor</span>
+        <span class="tag">Electron</span><span class="tag">Web Serial</span><span class="tag">Bluetooth LE</span>
+        <span class="tag">ELM327</span><span class="tag">OBD-II</span><span class="tag">UDS</span>
+        <span class="tag">CAN bus</span><span class="tag">Supabase</span><span class="tag">Row-level security</span>
+        <span class="tag">Netlify</span><span class="tag">Actualizações OTA</span><span class="tag">iOS</span><span class="tag">Android</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cs-nav">
+      <a href="../index.html#work">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        Todos os trabalhos
+      </a>
+      <a href="neeps-group.html">
+        Seguinte: Neeps Group
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="mono">© <span id="yr">2026</span> Matthew Gift Luis · Godji Tech (PTY) Ltd</span>
+    <span><a href="../index.html">Voltar ao portfólio</a></span>
+  </div>
+</footer>
+
+<script src="../../assets/case.js?v=3"></script>
+<script src="../../assets/pf.js?v=2" data-root="../../" defer></script>
+</body>
+</html>

@@ -218,3 +218,7 @@ body.lb-lock{overflow:hidden}
 /* game screenshots (9:16 portrait recordings) */
 .shots.phone.game .shot{aspect-ratio:9/16}
 .shot-item figcaption a{color:var(--accent-2)}
+/* tablet screenshots (3:4 portrait) */
+.shots.tablet{grid-template-columns:repeat(3,1fr)}
+@media(max-width:520px){.shots.tablet{grid-template-columns:repeat(2,1fr)}}
+.shots.tablet .shot{aspect-ratio:3/4}
