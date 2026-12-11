@@ -222,3 +222,6 @@ body.lb-lock{overflow:hidden}
 .shots.tablet{grid-template-columns:repeat(3,1fr)}
 @media(max-width:520px){.shots.tablet{grid-template-columns:repeat(2,1fr)}}
 .shots.tablet .shot{aspect-ratio:3/4}
+/* a short silent loop under the intro */
+.cs-video{margin:clamp(18px,3vw,30px) 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d0f14}
+.cs-video video,.cs-video img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}

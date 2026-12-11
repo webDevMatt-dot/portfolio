@@ -162,8 +162,12 @@
   .chip{font-size:11.5px;letter-spacing:.03em;padding:5px 11px;border-radius:99px;border:1px solid var(--line-2);color:var(--muted)}
 
   /* ---------- projects ---------- */
-  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-  @media(max-width:820px){.projects{grid-template-columns:1fr}}
+  /* featured projects: two big cards a row; the rest: three smaller cards a row */
+  .projects{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+  .projects > .proj{grid-column:span 2}
+  .projects > .proj.featured{grid-column:span 3}
+  @media(max-width:1000px){.projects > .proj{grid-column:span 3}}
+  @media(max-width:820px){.projects{grid-template-columns:1fr}.projects > .proj,.projects > .proj.featured{grid-column:auto}}
   .proj{
     border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);
     padding:26px;position:relative;overflow:hidden;
@@ -177,10 +181,10 @@
   .proj:hover{border-color:var(--line-2);transform:translateY(-3px);background:var(--surface-2)}
   .proj:hover::after{opacity:1}
   .proj.has-study{cursor:pointer}
-  .proj.featured{grid-column:span 2}
-  @media(max-width:820px){.proj.featured{grid-column:span 1}}
   /* filtered view: an even two-up grid, so hidden cards never leave gaps */
-  .projects.filtered .proj.featured{grid-column:span 1}
+  @media(min-width:821px){.projects.filtered > .proj,.projects.filtered > .proj.featured{grid-column:span 3}}
+  .proj:not(.featured) h3{font-size:1.08rem}
+  .proj:not(.featured) p{font-size:14px}
   .proj[hidden]{display:none}
 
   /* work filter */
@@ -271,7 +275,11 @@
 
   /* ---------- project thumbnails & metrics ---------- */
   .proj-thumb{margin:-26px -26px 22px;height:210px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--bg-2);position:relative}
-  .proj.featured .proj-thumb{height:300px}
+  .proj.featured .proj-thumb{height:280px}
+  .proj:not(.featured) .proj-thumb{height:180px}
+  .projects.filtered .proj .proj-thumb{height:220px}
+  .proj-thumb.vid video,.proj-thumb.vid img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:none}
+  .proj:hover .proj-thumb.vid video{transform:none}
   .proj-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .5s cubic-bezier(.2,.7,.3,1);filter:saturate(.92)}
   .proj:hover .proj-thumb img{transform:scale(1.025)}
   .proj-thumb.phones{display:flex;gap:12px;justify-content:center;align-items:flex-start;padding:22px 22px 0}
@@ -376,136 +384,41 @@
 
       <div class="projects">
 
-        <article class="proj featured reveal" data-cats="apps platforms infrastructure">
-          <div class="proj-thumb phones"><img src="assets/shots/myada-home.jpg" alt="" loading="lazy"><img src="assets/shots/myada-feed.jpg" alt="" loading="lazy"><img src="assets/shots/myada-bible.jpg" alt="" loading="lazy"></div>
+        <article data-slug="dookie-deluxe" class="proj featured reveal" data-cats="apps">
+          <div class="proj-thumb vid"><video src="assets/video/dookie-arcade.mp4" poster="assets/video/dookie-arcade.webp" muted loop playsinline autoplay preload="metadata" aria-label="Dookie Stack, Dookie Catch and Dookie Smash being played"></video></div>
           <div class="proj-top">
             <span class="proj-idx mono">01</span>
-            <span class="proj-type">Mobile app · iOS &amp; Android</span>
+            <span class="proj-type">Mobile app · Games · Web</span>
           </div>
-          <div class="proj-metric mono">1,508 congregations · App Store &amp; Google Play</div>
-          <h3>My ADA — Church Member App</h3>
+          <div class="proj-metric mono">9-game Arcade · iOS, Android &amp; two watches · 3 languages</div>
+          <h3>Dookie Deluxe — Gut Health Tracker &amp; Arcade</h3>
           <div class="proj-links">
-            <a class="proj-link study" href="case-studies/my-ada.html">
+            <a class="proj-link study" href="case-studies/dookie-deluxe.html">
               Read case study
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="proj-link alt" href="https://apps.apple.com/app/myada-avante-na-f%C3%A9/id6804218181" target="_blank" rel="noopener">
-              App Store
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://play.google.com/store/apps/details?id=com.giftluis.adafinance" target="_blank" rel="noopener">
-              Google Play
+            <a class="proj-link alt" href="https://dookiedeluxe.com/" target="_blank" rel="noopener">
+              live site
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
           <p>
-            The member app of the same church — WhatsApp-grade chat and groups, the Apostle's Update
-            as a channel, a Bible in local languages that works offline, giving by M-Pesa, events with
-            QR attendance, and a toolkit for the leaders of 1,508 assemblies. React Native over the
-            church's Django ERP, on both stores and updated over the air almost daily.
+            A Godji Tech product, live on iPhone, iPad, Android, Apple Watch and Wear OS in English,
+            Spanish and Portuguese. The Dookie Arcade: nine free games on the web and in the app, 4 in a
+            row and tic tac toe, plus Squash the Dookie, Dookie Smash and 4 in a row in iMessage. Behind it,
+            daily logging, sleep from Apple Health or Health Connect, a regularity score,
+            symptom checking graded by urgency and doctor-ready PDF reports.
           </p>
           <div class="tags">
-            <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Django</span>
-            <span class="tag">WebSockets</span><span class="tag">AWS</span><span class="tag">M-Pesa</span>
+            <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span>
+            <span class="tag">Supabase</span><span class="tag">SwiftUI</span><span class="tag">iMessage</span><span class="tag">Wear OS</span>
           </div>
         </article>
 
-        <article class="proj reveal" data-cats="websites platforms automation infrastructure">
-          <div class="proj-thumb"><img src="assets/shots/ada-home.jpg" alt="Screenshot of ADA — Church Website & Communications Back Office" loading="lazy"></div>
+        <article data-slug="the-wedding-library" class="proj featured reveal" data-cats="apps websites platforms">
+          <div class="proj-thumb"><img src="assets/shots/card/twl-website.webp" alt="Screenshot of The Wedding Library — Wedding Planning Platform" loading="lazy"></div>
           <div class="proj-top">
             <span class="proj-idx mono">02</span>
-            <span class="proj-type">Website · Back office</span>
-          </div>
-          <div class="proj-metric mono">Bilingual PT/EN · 2FA admin · self-hosted Docker</div>
-          <h3>ADA — Church Website &amp; Communications Back Office</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/ada.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://ada.org.mz/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            The public voice of a national denomination in Mozambique: the Apostle's weekly update
-            imported and machine-translated, 1,508 churches on a map, media approvals, prayer wall,
-            careers and businesses — behind a bilingual, two-factor admin console wired to the
-            church's ERP and app. Next.js and Django on a Docker stack I provision and maintain.
-          </p>
-          <div class="tags">
-            <span class="tag">Next.js</span><span class="tag">Django</span><span class="tag">PostgreSQL</span>
-            <span class="tag">Docker</span><span class="tag">Azure Translator</span><span class="tag">2FA</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="apps platforms">
-          <div class="proj-thumb phones"><img src="assets/shots/ffig-home.jpg" alt="" loading="lazy"><img src="assets/shots/ffig-events.jpg" alt="" loading="lazy"><img src="assets/shots/ffig-community.jpg" alt="" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">03</span>
-            <span class="proj-type">Platform · Web &amp; App</span>
-          </div>
-          <div class="proj-metric mono">Live on App Store &amp; Google Play</div>
-          <h3>Female Founders Initiative Global Mobile App</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/female-founders.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://play.google.com/store/apps/details?id=com.ffiglobal.mobile_app" target="_blank" rel="noopener">
-              Google Play
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://apps.apple.com/za/app/female-founders-initiative-glo/id6759861790" target="_blank" rel="noopener">
-              App Store
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            A membership community platform for women founders — Flutter app for members and admins
-            over a Django/DRF backend handling OTP auth, tiered access, events with QR ticketing,
-            payments, messaging and a full moderation console.
-          </p>
-          <div class="tags">
-            <span class="tag">Flutter</span><span class="tag">Django</span><span class="tag">DRF</span>
-            <span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Payments</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="websites platforms">
-          <div class="proj-thumb"><img src="assets/shots/neeps-group-home.jpg" alt="Screenshot of Neeps Group — Website & CRM Suite" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">04</span>
-            <span class="proj-type">Business platform</span>
-          </div>
-          <div class="proj-metric mono">3 Next.js apps · 1 Postgres database</div>
-          <h3>Neeps Group — Website &amp; CRM Suite</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/neeps-group.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://neepsconsulting.com/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            Public site plus a custom CRM and internal operations console — leads, deals, inbox, team,
-            leave approvals, PDF document generation and analytics — running as three coordinated
-            Next.js apps over one Postgres database.
-          </p>
-          <div class="tags">
-            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">Prisma</span>
-            <span class="tag">PostgreSQL</span><span class="tag">NextAuth</span><span class="tag">react-pdf</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="apps websites platforms">
-          <div class="proj-thumb"><img src="assets/shots/twl-website.jpg" alt="Screenshot of The Wedding Library — Wedding Planning Platform" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">05</span>
             <span class="proj-type">Web, Mobile &amp; Marketplace</span>
           </div>
           <div class="proj-metric mono">Web + iOS &amp; Android apps on one Supabase backend</div>
@@ -540,183 +453,44 @@
           </div>
         </article>
 
-        <article class="proj reveal" data-cats="apps platforms">
-          <div class="proj-thumb"><img src="assets/shots/sl-landing.jpg" alt="Screenshot of StayLedger — Property Handover & Guest Platform" loading="lazy"></div>
+        <article data-slug="my-ada" class="proj featured reveal" data-cats="apps platforms infrastructure">
+          <div class="proj-thumb phones"><img src="assets/shots/card/myada-home.webp" alt="" loading="lazy"><img src="assets/shots/card/myada-feed.webp" alt="" loading="lazy"><img src="assets/shots/card/myada-bible.webp" alt="" loading="lazy"></div>
           <div class="proj-top">
-            <span class="proj-idx mono">06</span>
-            <span class="proj-type">Short-term rentals · Web &amp; Mobile</span>
+            <span class="proj-idx mono">03</span>
+            <span class="proj-type">Mobile app · iOS &amp; Android</span>
           </div>
-          <div class="proj-metric mono">No app, no account — a link and an OTP</div>
-          <h3>StayLedger — Property Handover &amp; Guest Platform</h3>
+          <div class="proj-metric mono">1,508 congregations · App Store &amp; Google Play</div>
+          <h3>My ADA — Church Member App</h3>
           <div class="proj-links">
-            <a class="proj-link study" href="case-studies/stayledger.html">
+            <a class="proj-link study" href="case-studies/my-ada.html">
               Read case study
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="proj-link alt" href="https://stayledger.godjitech.com/" target="_blank" rel="noopener">
-              live site
+            <a class="proj-link alt" href="https://apps.apple.com/app/myada-avante-na-f%C3%A9/id6804218181" target="_blank" rel="noopener">
+              App Store
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://play.google.com/store/apps/details?id=com.giftluis.adafinance" target="_blank" rel="noopener">
+              Google Play
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
             </a>
           </div>
           <p>
-            A Godji Tech product for Airbnb-style rentals — guests check in, walk the inventory, report
-            issues and check out from a link with OTP, no app or account. Owners get inventory
-            reconciliation, an append-only timeline enforced in Postgres, and an Expo app with push.
+            The member app of the same church — WhatsApp-grade chat and groups, the Apostle's Update
+            as a channel, a Bible in local languages that works offline, giving by M-Pesa, events with
+            QR attendance, and a toolkit for the leaders of 1,508 assemblies. React Native over the
+            church's Django ERP, on both stores and updated over the air almost daily.
           </p>
           <div class="tags">
-            <span class="tag">Next.js 16</span><span class="tag">Expo</span><span class="tag">React Native</span>
-            <span class="tag">Supabase</span><span class="tag">Row-level security</span><span class="tag">Web Push</span>
+            <span class="tag">React Native</span><span class="tag">Expo</span><span class="tag">Django</span>
+            <span class="tag">WebSockets</span><span class="tag">AWS</span><span class="tag">M-Pesa</span>
           </div>
         </article>
 
-        <article class="proj reveal" data-cats="apps automation">
-          <div class="proj-thumb"><img src="assets/shots/tally-home.jpg" alt="Screenshot of Tally — Know Exactly Where Your Money Goes" loading="lazy"></div>
+        <article data-slug="car-obd" class="proj featured reveal" data-cats="apps">
+          <div class="proj-thumb vid"><video src="assets/video/car-obd-demo.mp4" poster="assets/video/car-obd-demo.webp" muted loop playsinline autoplay preload="metadata" aria-label="Car OBD demo: Check my car, live gauges and every module"></video></div>
           <div class="proj-top">
-            <span class="proj-idx mono">07</span>
-            <span class="proj-type">Personal finance · Web app</span>
-          </div>
-          <div class="proj-metric mono">No bank login · read-only Gmail</div>
-          <h3>Tally — Know Exactly Where Your Money Goes</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/tally.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://tally.godjitech.com/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            A Godji Tech product that turns the transaction alerts your bank already emails you into a live
-            money picture: pay-cycle budgets, card spend, balances reconciled alert by alert, and a
-            safe-to-spend number for today. Read-only Gmail, no bank login, on Supabase with scheduled
-            Edge Functions for background import and weekly email summaries.
-          </p>
-          <div class="tags">
-            <span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Supabase</span>
-            <span class="tag">Edge Functions</span><span class="tag">Gmail API</span><span class="tag">Row-level security</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="apps">
-          <div class="proj-thumb"><img src="assets/shots/dd-site.jpg" alt="Screenshot of Dookie Deluxe — Digestive Health Tracker" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">08</span>
-            <span class="proj-type">Mobile app · Games · Web</span>
-          </div>
-          <div class="proj-metric mono">9-game Arcade · iOS, Android &amp; two watches · 3 languages</div>
-          <h3>Dookie Deluxe — Gut Health Tracker &amp; Arcade</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/dookie-deluxe.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://dookiedeluxe.com/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            A Godji Tech product, live on iPhone, iPad, Android, Apple Watch and Wear OS in English,
-            Spanish and Portuguese. The Dookie Arcade: nine free games on the web and in the app, 4 in a
-            row and tic tac toe, plus Squash the Dookie, Dookie Smash and 4 in a row in iMessage. Behind it,
-            daily logging, sleep from Apple Health or Health Connect, a regularity score,
-            symptom checking graded by urgency and doctor-ready PDF reports.
-          </p>
-          <div class="tags">
-            <span class="tag">Expo</span><span class="tag">React Native</span><span class="tag">TypeScript</span>
-            <span class="tag">Supabase</span><span class="tag">SwiftUI</span><span class="tag">iMessage</span><span class="tag">Wear OS</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="websites commerce">
-          <div class="proj-thumb"><img src="assets/shots/bea-hero.jpg" alt="Screenshot of BE Africa" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">09</span>
-            <span class="proj-type">Agency site · Payments</span>
-          </div>
-          <div class="proj-metric mono">Clients include Nivea, Unilever &amp; Hennessy</div>
-          <h3>BE Africa</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/be-africa.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://beafricagh.com/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            Site for a Pan-African creative agency working with Nivea, Unilever and Hennessy — a
-            three.js fluid background, and Paystack payments in cedis verified server-side against
-            status, amount and currency before anything counts as paid.
-          </p>
-          <div class="tags">
-            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">three.js</span>
-            <span class="tag">Paystack</span><span class="tag">Framer Motion</span><span class="tag">Netlify</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="websites commerce automation">
-          <div class="proj-thumb"><img src="assets/shots/nutrir-home.jpg" alt="Screenshot of Nutrir Foods" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">10</span>
-            <span class="proj-type">E-commerce</span>
-          </div>
-          <div class="proj-metric mono">Full catalogue generated by a Python pipeline</div>
-          <h3>Nutrir Foods</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/nutrir-foods.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a class="proj-link alt" href="https://www.nutrirfoods.com/" target="_blank" rel="noopener">
-              live site
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-          </div>
-          <p>
-            A custom Next.js storefront over Shopify's commerce backend, with the full product
-            catalogue — copy, categories, variants, metafields and SEO — generated by a Python
-            pipeline rather than entered by hand.
-          </p>
-          <div class="tags">
-            <span class="tag">Shopify</span><span class="tag">Next.js</span><span class="tag">Payments</span>
-            <span class="tag">APIs</span><span class="tag">Tailwind CSS</span>
-          </div>
-        </article>
-
-        <article class="proj reveal" data-cats="apps platforms">
-          <div class="proj-thumb"><img src="assets/shots/inv-devices.jpg" alt="Screenshot of Neeps Inventory — Equipment Sign-out & Signing" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">11</span>
-            <span class="proj-type">Internal tool · Web &amp; mobile web</span>
-          </div>
-          <div class="proj-metric mono">One signature for a whole kit</div>
-          <h3>Neeps Inventory — Equipment Sign-out &amp; Signing</h3>
-          <div class="proj-links">
-            <a class="proj-link study" href="case-studies/neeps-inventory.html">
-              Read case study
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-          <p>
-            Equipment inventory and sign-out for Neeps Group, developed by Nathaniel Luis with me as
-            collaborator — bulk sign-out and check-in under one signature, signing links where the taker
-            confirms every item and can dispute its condition on their own phone, QR scanning, and device
-            photos sent live from a phone.
-          </p>
-          <div class="tags">
-            <span class="tag">Django 5</span><span class="tag">Python</span><span class="tag">PostgreSQL</span>
-            <span class="tag">Bootstrap 5</span><span class="tag">jsQR</span><span class="tag">Render</span>
-          </div>
-        </article>
-        <article class="proj reveal" data-cats="apps">
-          <div class="proj-thumb phones"><img src="assets/shots/car-obd-check.jpg" alt="" loading="lazy"><img src="assets/shots/car-obd-dashboard.jpg" alt="" loading="lazy"><img src="assets/shots/car-obd-codes.jpg" alt="" loading="lazy"></div>
-          <div class="proj-top">
-            <span class="proj-idx mono">12</span>
+            <span class="proj-idx mono">04</span>
             <span class="proj-type">Car diagnostics · iPhone, desktop &amp; web</span>
           </div>
           <div class="proj-metric mono">Every module · one plain-English verdict</div>
@@ -747,6 +521,240 @@
           </div>
         </article>
 
+        <article data-slug="ada" class="proj reveal" data-cats="websites platforms automation infrastructure">
+          <div class="proj-thumb"><img src="assets/shots/card/ada-home.webp" alt="Screenshot of ADA — Church Website & Communications Back Office" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">05</span>
+            <span class="proj-type">Website · Back office</span>
+          </div>
+          <div class="proj-metric mono">Bilingual PT/EN · 2FA admin · self-hosted Docker</div>
+          <h3>ADA — Church Website &amp; Communications Back Office</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/ada.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://ada.org.mz/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            The public voice of a national denomination in Mozambique: the Apostle's weekly update
+            imported and machine-translated, 1,508 churches on a map, media approvals, prayer wall,
+            careers and businesses — behind a bilingual, two-factor admin console wired to the
+            church's ERP and app. Next.js and Django on a Docker stack I provision and maintain.
+          </p>
+          <div class="tags">
+            <span class="tag">Next.js</span><span class="tag">Django</span><span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span><span class="tag">Azure Translator</span><span class="tag">2FA</span>
+          </div>
+        </article>
+
+        <article data-slug="female-founders" class="proj reveal" data-cats="apps platforms">
+          <div class="proj-thumb phones"><img src="assets/shots/card/ffig-home.webp" alt="" loading="lazy"><img src="assets/shots/card/ffig-events.webp" alt="" loading="lazy"><img src="assets/shots/card/ffig-community.webp" alt="" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">06</span>
+            <span class="proj-type">Platform · Web &amp; App</span>
+          </div>
+          <div class="proj-metric mono">Live on App Store &amp; Google Play</div>
+          <h3>Female Founders Initiative Global Mobile App</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/female-founders.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://play.google.com/store/apps/details?id=com.ffiglobal.mobile_app" target="_blank" rel="noopener">
+              Google Play
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://apps.apple.com/za/app/female-founders-initiative-glo/id6759861790" target="_blank" rel="noopener">
+              App Store
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            A membership community platform for women founders — Flutter app for members and admins
+            over a Django/DRF backend handling OTP auth, tiered access, events with QR ticketing,
+            payments, messaging and a full moderation console.
+          </p>
+          <div class="tags">
+            <span class="tag">Flutter</span><span class="tag">Django</span><span class="tag">DRF</span>
+            <span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">Payments</span>
+          </div>
+        </article>
+
+        <article data-slug="neeps-group" class="proj reveal" data-cats="websites platforms">
+          <div class="proj-thumb"><img src="assets/shots/card/neeps-group-home.webp" alt="Screenshot of Neeps Group — Website & CRM Suite" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">07</span>
+            <span class="proj-type">Business platform</span>
+          </div>
+          <div class="proj-metric mono">3 Next.js apps · 1 Postgres database</div>
+          <h3>Neeps Group — Website &amp; CRM Suite</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/neeps-group.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://neepsconsulting.com/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            Public site plus a custom CRM and internal operations console — leads, deals, inbox, team,
+            leave approvals, PDF document generation and analytics — running as three coordinated
+            Next.js apps over one Postgres database.
+          </p>
+          <div class="tags">
+            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">Prisma</span>
+            <span class="tag">PostgreSQL</span><span class="tag">NextAuth</span><span class="tag">react-pdf</span>
+          </div>
+        </article>
+
+        <article data-slug="stayledger" class="proj reveal" data-cats="apps platforms">
+          <div class="proj-thumb"><img src="assets/shots/card/sl-landing.webp" alt="Screenshot of StayLedger — Property Handover & Guest Platform" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">08</span>
+            <span class="proj-type">Short-term rentals · Web &amp; Mobile</span>
+          </div>
+          <div class="proj-metric mono">No app, no account — a link and an OTP</div>
+          <h3>StayLedger — Property Handover &amp; Guest Platform</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/stayledger.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://stayledger.godjitech.com/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            A Godji Tech product for Airbnb-style rentals — guests check in, walk the inventory, report
+            issues and check out from a link with OTP, no app or account. Owners get inventory
+            reconciliation, an append-only timeline enforced in Postgres, and an Expo app with push.
+          </p>
+          <div class="tags">
+            <span class="tag">Next.js 16</span><span class="tag">Expo</span><span class="tag">React Native</span>
+            <span class="tag">Supabase</span><span class="tag">Row-level security</span><span class="tag">Web Push</span>
+          </div>
+        </article>
+
+        <article data-slug="tally" class="proj reveal" data-cats="apps automation">
+          <div class="proj-thumb"><img src="assets/shots/card/tally-home.webp" alt="Screenshot of Tally — Know Exactly Where Your Money Goes" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">09</span>
+            <span class="proj-type">Personal finance · Web app</span>
+          </div>
+          <div class="proj-metric mono">No bank login · read-only Gmail</div>
+          <h3>Tally — Know Exactly Where Your Money Goes</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/tally.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://tally.godjitech.com/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            A Godji Tech product that turns the transaction alerts your bank already emails you into a live
+            money picture: pay-cycle budgets, card spend, balances reconciled alert by alert, and a
+            safe-to-spend number for today. Read-only Gmail, no bank login, on Supabase with scheduled
+            Edge Functions for background import and weekly email summaries.
+          </p>
+          <div class="tags">
+            <span class="tag">JavaScript</span><span class="tag">PWA</span><span class="tag">Supabase</span>
+            <span class="tag">Edge Functions</span><span class="tag">Gmail API</span><span class="tag">Row-level security</span>
+          </div>
+        </article>
+
+        <article data-slug="be-africa" class="proj reveal" data-cats="websites commerce">
+          <div class="proj-thumb"><img src="assets/shots/card/bea-hero.webp" alt="Screenshot of BE Africa" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">10</span>
+            <span class="proj-type">Agency site · Payments</span>
+          </div>
+          <div class="proj-metric mono">Clients include Nivea, Unilever &amp; Hennessy</div>
+          <h3>BE Africa</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/be-africa.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://beafricagh.com/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            Site for a Pan-African creative agency working with Nivea, Unilever and Hennessy — a
+            three.js fluid background, and Paystack payments in cedis verified server-side against
+            status, amount and currency before anything counts as paid.
+          </p>
+          <div class="tags">
+            <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">three.js</span>
+            <span class="tag">Paystack</span><span class="tag">Framer Motion</span><span class="tag">Netlify</span>
+          </div>
+        </article>
+
+        <article data-slug="nutrir-foods" class="proj reveal" data-cats="websites commerce automation">
+          <div class="proj-thumb"><img src="assets/shots/card/nutrir-home.webp" alt="Screenshot of Nutrir Foods" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">11</span>
+            <span class="proj-type">E-commerce</span>
+          </div>
+          <div class="proj-metric mono">Full catalogue generated by a Python pipeline</div>
+          <h3>Nutrir Foods</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/nutrir-foods.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="proj-link alt" href="https://www.nutrirfoods.com/" target="_blank" rel="noopener">
+              live site
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+          </div>
+          <p>
+            A custom Next.js storefront over Shopify's commerce backend, with the full product
+            catalogue — copy, categories, variants, metafields and SEO — generated by a Python
+            pipeline rather than entered by hand.
+          </p>
+          <div class="tags">
+            <span class="tag">Shopify</span><span class="tag">Next.js</span><span class="tag">Payments</span>
+            <span class="tag">APIs</span><span class="tag">Tailwind CSS</span>
+          </div>
+        </article>
+
+        <article data-slug="neeps-inventory" class="proj reveal" data-cats="apps platforms">
+          <div class="proj-thumb"><img src="assets/shots/card/inv-devices.webp" alt="Screenshot of Neeps Inventory — Equipment Sign-out & Signing" loading="lazy"></div>
+          <div class="proj-top">
+            <span class="proj-idx mono">12</span>
+            <span class="proj-type">Internal tool · Web &amp; mobile web</span>
+          </div>
+          <div class="proj-metric mono">One signature for a whole kit</div>
+          <h3>Neeps Inventory — Equipment Sign-out &amp; Signing</h3>
+          <div class="proj-links">
+            <a class="proj-link study" href="case-studies/neeps-inventory.html">
+              Read case study
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <p>
+            Equipment inventory and sign-out for Neeps Group, developed by Nathaniel Luis with me as
+            collaborator — bulk sign-out and check-in under one signature, signing links where the taker
+            confirms every item and can dispute its condition on their own phone, QR scanning, and device
+            photos sent live from a phone.
+          </p>
+          <div class="tags">
+            <span class="tag">Django 5</span><span class="tag">Python</span><span class="tag">PostgreSQL</span>
+            <span class="tag">Bootstrap 5</span><span class="tag">jsQR</span><span class="tag">Render</span>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1068,6 +1076,6 @@
   });
 
 </script>
-<script src="assets/pf.js?v=2" data-root="" defer></script>
+<script src="assets/pf.js?v=3" data-root="" defer></script>
 </body>
 </html>

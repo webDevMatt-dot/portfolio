@@ -7,8 +7,10 @@
  *    there without touching code. The HTML stays as the fallback.
  * Include with: <script src="assets/pf.js" data-root="" defer></script>
  * (case study pages use data-root="../", the Portuguese copies in /pt/ one more "../").
- * On Portuguese pages (<html lang="pt-…">) the built-in Portuguese text stays: the
- * text from Godji Command is English, so only the CV link and email are applied.
+ * On Portuguese pages (<html lang="pt-…">) the project cards use the Portuguese fields
+ * (title_pt, type_label_pt, metric_pt, summary_pt), falling back to English; the rest
+ * of the page text from Godji Command is English, so the built-in Portuguese stays.
+ * A project with a video gets a silent loop on its card (poster: same name, .webp).
  */
 (function () {
   var me = document.currentScript || document.querySelector('script[src*="pf.js"]');
@@ -123,19 +125,37 @@
   // ---- live content from Godji Command ----
   var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
-  function studyHref(p) { return p.case_study_url ? abs(p.case_study_url) : p.body ? ROOT + 'case-studies/project.html?p=' + encodeURIComponent(p.slug) : null; }
+  // Case studies sit next to the page on /pt/ (pt/case-studies/…), assets one level up.
+  function page_(u) { return /^https?:/.test(u) ? u : (PT ? ROOT.replace(/\.\.\/$/, '') : ROOT) + String(u).replace(/^\/+/, ''); }
+  function studyHref(p) { return p.case_study_url ? page_(p.case_study_url) : p.body ? page_('case-studies/project.html?p=' + encodeURIComponent(p.slug)) : null; }
+  var REDUCE = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function poster(v) { return String(v).replace(/\.(mp4|webm)$/i, '.webp'); }
+  function thumbHtml(p, title) {
+    if (p.video) {
+      var pv = esc(abs(poster(p.video)));
+      return '<div class="proj-thumb vid">' + (REDUCE
+        ? '<img src="' + pv + '" alt="' + esc(title) + '" loading="lazy">'
+        : '<video src="' + esc(abs(p.video)) + '" poster="' + pv + '" muted loop playsinline autoplay preload="metadata" aria-label="' + esc(title) + '"></video>') + '</div>';
+    }
+    if (!p.shots || !p.shots.length) return '';
+    return '<div class="proj-thumb' + (p.phones ? ' phones' : '') + '">' + (p.phones ? p.shots.slice(0, 3) : p.shots.slice(0, 1)).map(function (s) { return '<img src="' + esc(abs(s)) + '" alt="' + (p.phones ? '' : (PT ? 'Captura de ecrã de ' : 'Screenshot of ') + esc(title)) + '" loading="lazy">'; }).join('') + '</div>';
+  }
+  var LABELS_PT = { 'live site': 'site ao vivo', 'web app': 'aplicação web', 'play store': 'Google Play', 'arcade': 'Arcade' };
+  function label(t) { return PT ? (LABELS_PT[String(t).toLowerCase()] || t) : t; }
   function card(p, i) {
-    var thumb = p.shots && p.shots.length
-      ? '<div class="proj-thumb' + (p.phones ? ' phones' : '') + '">' + (p.phones ? p.shots.slice(0, 3) : p.shots.slice(0, 1)).map(function (s) { return '<img src="' + esc(abs(s)) + '" alt="' + (p.phones ? '' : 'Screenshot of ' + esc(p.title)) + '" loading="lazy">'; }).join('') + '</div>'
-      : '';
+    var title = (PT && p.title_pt) || p.title;
+    var type = (PT && p.type_label_pt) || p.type_label;
+    var metric = (PT && p.metric_pt) || p.metric;
+    var summary = (PT && p.summary_pt) || p.summary;
+    var thumb = thumbHtml(p, title);
     var study = studyHref(p);
-    var links = (study ? '<a class="proj-link study" href="' + esc(study) + '">Read case study ' + ARROW + '</a>' : '') +
-      (p.links || []).map(function (l) { return '<a class="proj-link alt" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + ' ' + OUT + '</a>'; }).join('');
+    var links = (study ? '<a class="proj-link study" href="' + esc(study) + '">' + (PT ? 'Ler estudo de caso ' : 'Read case study ') + ARROW + '</a>' : '') +
+      (p.links || []).map(function (l) { return '<a class="proj-link alt" href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(label(l.label)) + ' ' + OUT + '</a>'; }).join('');
     return '<article class="proj' + (p.featured ? ' featured' : '') + ' reveal in" data-cats="' + esc((p.categories || []).join(' ')) + '" data-slug="' + esc(p.slug) + '">' + thumb +
-      '<div class="proj-top"><span class="proj-idx mono">' + String(i + 1).padStart(2, '0') + '</span>' + (p.type_label ? '<span class="proj-type">' + esc(p.type_label) + '</span>' : '') + '</div>' +
-      (p.metric ? '<div class="proj-metric mono">' + esc(p.metric) + '</div>' : '') +
-      '<h3>' + esc(p.title) + '</h3>' + (links ? '<div class="proj-links">' + links + '</div>' : '') +
-      '<p>' + md(p.summary) + '</p>' +
+      '<div class="proj-top"><span class="proj-idx mono">' + String(i + 1).padStart(2, '0') + '</span>' + (type ? '<span class="proj-type">' + esc(type) + '</span>' : '') + '</div>' +
+      (metric ? '<div class="proj-metric mono">' + esc(metric) + '</div>' : '') +
+      '<h3>' + esc(title) + '</h3>' + (links ? '<div class="proj-links">' + links + '</div>' : '') +
+      '<p>' + md(summary) + '</p>' +
       ((p.tags || []).length ? '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div>' : '') + '</article>';
   }
 
@@ -146,8 +166,9 @@
       document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) { a.href = 'mailto:' + s.email; });
       document.querySelectorAll('[data-pf="email"]').forEach(function (e) { e.textContent = s.email; });
     }
-    // The page text from Godji Command is English: Portuguese pages keep their own.
-    if (!PT) applyText(data);
+    // The page text from Godji Command is English: Portuguese pages keep their own,
+    // but get the project cards (with their Portuguese text).
+    if (!PT) applyText(data); else applyProjects(data);
     if (window.pfProject) window.pfProject(data);
     document.dispatchEvent(new CustomEvent('pf:content', { detail: data }));
   }
@@ -164,12 +185,33 @@
         return '<div class="xp-item reveal in"><div class="xp-when mono">' + esc(x.when) + '</div><div><h3>' + esc(x.role) + (x.org ? ' <span>· ' + esc(x.org) + '</span>' : '') + '</h3><p>' + md(x.body) + '</p></div></div>';
       }).join('');
     }
+    applyProjects(data);
+  }
+
+  function applyProjects(data) {
     var grid = document.querySelector('.projects');
+    // Portuguese pages only swap in the live cards once the feed has Portuguese text.
+    if (PT && !(data.projects || []).some(function (p) { return p.title_pt; })) return;
     if (grid && Array.isArray(data.projects) && data.projects.length) {
       grid.innerHTML = data.projects.map(card).join('');
       if (window.pfWork) window.pfWork();
+      wireVideos();
     }
   }
+
+  // Card videos only play while on screen (saves battery); reduced motion gets the still.
+  var vio = window.IntersectionObserver && new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); });
+  }, { threshold: 0.2 });
+  function wireVideos() {
+    document.querySelectorAll('video[data-pf-loop], .proj-thumb video').forEach(function (v) {
+      if (v.dataset.pfWired) return;
+      v.dataset.pfWired = '1';
+      if (REDUCE) { v.removeAttribute('autoplay'); v.pause(); return; }
+      if (vio) { v.removeAttribute('autoplay'); vio.observe(v); }
+    });
+  }
+  wireVideos();
 
   fetch(API + '/api/portfolio', { credentials: 'omit' })
     .then(function (res) { return res.ok ? res.json() : null; })
